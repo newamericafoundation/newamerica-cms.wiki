@@ -10,7 +10,7 @@ Throughout our planning and build process, we have aimed at developing a website
 
 3. **We need to provide New America staff with a functional, intuitive content management system.** As users highlighted in our Shared Services Survey, our current website editor is "buggy, inflexible, and difficult to work with." It also uses a poorly implemented static site generator, which adds a needless, lengthily delay when publishing new content. Our new website editor needs to do the basics well: it needs to be intuitive and well tested, and it needs to update website content in real time. 
 
-### Templates
+## Templates
 
 1. Landing Page Template
 2. Simple Page Template
