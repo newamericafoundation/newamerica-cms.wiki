@@ -24,7 +24,7 @@ Throughout our planning and build process, we have aimed at developing a website
 
 Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars. Template 3 has custom elements depending on content type (press releases, podcasts, events, etc.)
 
-## Information Architecture - Template
+## Information Architecture
 
 ### Central Content
 * **Homepage** - Landing Page Template
