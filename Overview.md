@@ -10,6 +10,20 @@ Throughout our planning and build process, we have aimed at developing a website
 
 3. **We need to provide New America staff with a functional, intuitive content management system.** As users highlighted in our Shared Services Survey, our current website editor is "buggy, inflexible, and difficult to work with." It also uses a poorly implemented static site generator, which adds a needless, lengthily delay when publishing new content. Our new website editor needs to do the basics well: it needs to be intuitive and well tested, and it needs to update website content in real time. 
 
+### Templates
+
+1. Landing Page Template
+2. Simple Page Template
+3. Content Grid Template 
+4. Alphabetical Content Grid Template
+5. Bio Page Template
+6. Blog Landing Page Template
+7. Subscribe Template
+8. New America Weekly Landing Page Template
+9. New America Weekly Post Template
+
+Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars. Template 3 has custom elements depending on content type (press releases, podcasts, events, etc.)
+
 ## Information Architecture - Template
 
 ### Central Content
@@ -66,17 +80,3 @@ Throughout our planning and build process, we have aimed at developing a website
     * **Person** - Bio Page Template
  * **Program Funders Page** - Simple Page Template
  * **Program Advisory Council** - Simple Page Template
-
-### Templates
-
-1. Landing Page Template
-2. Simple Page Template
-3. Content Grid Template
-4. Alphabetical Content Grid Template
-5. Bio Page Template
-6. Blog Landing Page Template
-7. Subscribe Template
-8. New America Weekly Landing Page Template
-9. New America Weekly Post Template
-
-Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars.
