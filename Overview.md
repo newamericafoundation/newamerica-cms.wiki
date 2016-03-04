@@ -42,7 +42,7 @@ Throughout our planning and build process, we have aimed at developing a website
 ### Program Content, with Secondary Navigation
 
 * **Program**
-* **Program Landing Page** - Landing Page Template 
+  * **Program Landing Page** - Landing Page Template 
 * **Our Work**
   * **Program Events Landing Page** - Content Grid Template
     * **Event** - Post Template (with customizations)
