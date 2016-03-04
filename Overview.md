@@ -12,17 +12,24 @@ Throughout our planning and build process, we have aimed at developing a website
 
 ## Templates
 
-1. **Landing Page Template** 
-2. **Simple Page Template**
-3. **Content Grid Template**
-4. **Alphabetical Content Grid Template**
-5. **Bio Page Template**
-6. **Blog Landing Page Template**
-7. **Subscribe Template**
-8. **New America Weekly Landing Page Template**
-9. **New America Weekly Post Template**
+1. **Landing Page Template** ✓✓ _Half Complete_
+2. **Simple Page Template** ✓✓ _Half Complete_
+3. **Content Grid Template** ✓✓ _Half Complete_
+4. **Alphabetical Content Grid Template** ✓ _Design Complete, Starting Coding_
+5. **Bio Page Template** ✓ _Design Complete, Starting Coding_
+6. **Blog Landing Page Template** ✓ _Design Incomplete_
+7. **Subscribe Template** ✓ _Design Complete, Starting Coding_
+8. **New America Weekly Landing Page Template** _Design Incomplete_
+9. **New America Weekly Post Template** _Design Incomplete_
 
 Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars. Template 3 has custom elements depending on content type (press releases, podcasts, events, etc.)
+
+Global components:
+
+1. **Primary Navigation** ✓✓✓ _Mostly Complete_
+2. **Secondary Navigation** ✓✓✓ _Mostly Complete_
+3. **Mobile Navigation** ✓✓ _Half Complete_
+4. **Footer** ✓✓✓ _Mostly Complete_
 
 ## Information Architecture
 
