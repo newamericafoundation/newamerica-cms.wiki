@@ -67,7 +67,7 @@ Global components:
 * **New America Weekly**
   * **New America Weekly Landing Page** - New America Weekly Landing Page Template
     * **New America Weekly Post Template** - New America Weekly Post Template
-* ** Search**
+* **Search**
   * **Search Results** - Content Grid Template
 
 ### Program Content, with Secondary Navigation
