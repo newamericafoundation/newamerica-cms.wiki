@@ -12,60 +12,71 @@ Throughout our planning and build process, we have aimed at developing a website
 
 ## Information Architecture - Template
 
-### New America Content
-* **Homepage** - Landing Page Template 
+### Central Content
+* **Homepage** - Landing Page Template
 * **Programs**
 * **Events**
 * **Our Work**
 * **Experts**
 * **About**
-  * **Our Story Landing Page** - Simple Page
-  * **Press** - Simple Page
-  * **Jobs** - Simple Page
-  * **Issues Landing Page** - Simple Page
-    * **Issue** - Simple Page
-  * **Our People Landing Page** - Alphabetical Content Grid
-    * **Person** - Bio Page
+  * **Our Story Landing Page** - Simple Page Template
+  * **Press** - Simple Page Template
+  * **Jobs** - Simple Page Template
+  * **Issues Landing Page** - Simple Page Template
+    * **Issue** - Simple Page Template
+  * **Our People Landing Page** - Alphabetical Content Grid Template
+    * **Person** - Bio Page Template
 * **Support**
-  * **Support Landing Page** - Simple Page
-    * **Donate** - Simple Page
-      * **Donate Confirmation** - Simple Page
-    * **Funders** - Simple Page
-    * **Councils** - Simple Page
+  * **Support Landing Page** - Simple Page Template
+    * **Donate** - Simple Page Template
+      * **Donate Confirmation** - Simple Page Template
+    * **Funders** - Simple Page Template
+    * **Councils** - Simple Page Template
 * **Subscribe**
-  * **Subscribe Landing Page** - Subscribe Page
-    * **Subscription Confirmation Page**
+  * **Subscribe Landing Page** - Subscribe Template
+    * **Subscription Confirmation Page** - Simple Page Template
+* **New America Weekly**
+  * **New America Weekly Landing Page** - New America Weekly Landing Page Template
+    * **New America Weekly Post Template** - New America Weekly Post Template
 
 ### Program Content, with Secondary Navigation
 
 * **Program**
-* **Program Landing Page** - Landing Page 
+* **Program Landing Page** - Landing Page Template 
 * **Our Work**
-  * **Program Events Landing Page** - Content Grid
-    * **Event** - Post (with customizations)
-  * **Program Blog Posts Landing Page** - Blog Landing Page
-    * **Blog Post** - Post (with customizations)
-  * **Program Press Releases Landing Page** - Content Grid
-    * **Press Release** - Post (with customizations)
-  * **Program Articles Landing Page** - Content Grid
-    * **Article** - Post (with customizations)
-  * **Program Books Landing Page** - Content Grid
-    * **Book** - Post (with customizations)
-  * **Program Quoted Landing Page** - Content Grid
-    * **Quoted** - Post (with customizations)
-  * **Program Podcasts Landing Page** - Content Grid
-    * **Podcast** - Post (with customizations)
+  * **Program Events Landing Page** - Content Grid Template
+    * **Event** - Post Template (with customizations)
+  * **Program Blog Posts Landing Page** - Blog Landing Page Template
+    * **Blog Post** - Post Template (with customizations)
+  * **Program Press Releases Landing Page** - Content Grid Template
+    * **Press Release** - Post Template (with customizations)
+  * **Program Articles Landing Page** - Content Grid Template
+    * **Article** - Post Template (with customizations)
+  * **Program Books Landing Page** - Content Grid Template
+    * **Book** - Post Template (with customizations)
+  * **Program Quoted Landing Page** - Content Grid Template
+    * **Quoted** - Post Template (with customizations)
+  * **Program Podcasts Landing Page** - Content Grid Template
+    * **Podcast** - Post Template (with customizations)
 * **About Us**
- * **Program About Us Landing Page** - Simple Page
- * **Program Issues Landing Page** - Simple Page
-    * **Issue** - Simple Page
- * **Program Our People Landing Page** - Alphabetical Content Grid
-    * **Person** - Bio Page
- * **Program Funders Page** - Simple Page
- * **Program Advisory Council** - Simple Page
+ * **Program About Us Landing Page** - Simple Page Template
+ * **Program Issues Landing Page** - Simple Page Template
+    * **Issue** - Simple Page Template
+ * **Program Our People Landing Page** - Alphabetical Content Grid Template
+    * **Person** - Bio Page Template
+ * **Program Funders Page** - Simple Page Template
+ * **Program Advisory Council** - Simple Page Template
 
 ### Templates
 
-### Navigation
-**Primary Navigation** 
-**Secondary Navigation** 
+1. Landing Page Template
+2. Simple Page Template
+3. Content Grid Template
+4. Alphabetical Content Grid Template
+5. Bio Page Template
+6. Blog Landing Page Template
+7. Subscribe Template
+8. New America Weekly Landing Page Template
+9. New America Weekly Post Template
+
+Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars.
