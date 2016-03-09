@@ -12,9 +12,10 @@ Throughout our planning and build process, we have aimed at developing a website
 
 ## Templates
 
-1. **Landing Page Template** ✓✓ _Half Complete_
-2. **Simple Page Template** ✓✓ _Half Complete_
-3. **Content Grid Template** ✓✓ _Half Complete_
+1. **Landing Page Template**
+  * Homepage ✓✓✓ _90% Complete - requires final CSS tweaks_
+  * Program Homepage ✓✓✓ _60% Complete - requires subscription box, people box, about us, some changes to hero grid, mobile foldup_
+2. **Post Page Template** ✓✓ _Half Complete_
   * Article Sub-Template
   * Blog Sub-Template
   * Book Sub-Template
@@ -23,6 +24,8 @@ Throughout our planning and build process, we have aimed at developing a website
   * Policy Paper Sub-Template
   * Press Release Sub-Template
   * Quoted Sub-Template
+  * Simple Page Sub-Template
+3. **Content Grid Template** ✓✓ _Half Complete_
 4. **Alphabetical Content Grid Template** ✓ _Design Complete, Starting Coding_
 5. **Bio Page Template** ✓ _Design Complete, Starting Coding_
 6. **Blog Landing Page Template** ✓ _Design Incomplete_
@@ -34,10 +37,10 @@ Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 d
 
 Global components:
 
-1. **Primary Navigation** ✓✓✓ _Mostly Complete_
-2. **Secondary Navigation** ✓✓✓ _Mostly Complete_
-3. **Mobile Navigation** ✓✓ _Half Complete_
-4. **Footer** ✓✓✓ _Mostly Complete_
+1. **Primary Navigation** ✓✓✓✓ _90% Complete_
+2. **Secondary Navigation** ✓✓✓✓ _90% Complete_
+3. **Mobile Navigation** ✓✓✓ _80% Complete_
+4. **Footer** ✓✓✓✓ _90% Complete_
 
 ## Information Architecture
 
