@@ -15,16 +15,15 @@ Throughout our planning and build process, we have aimed at developing a website
 1. **Landing Page Template**
   * Homepage ✓✓✓ _90% Complete - requires final CSS tweaks_
   * Program Homepage ✓✓✓ _60% Complete - requires subscription box, people box, about us, some changes to hero grid, mobile foldup_
-2. **Post Page Template** ✓✓ _Half Complete_
-  * Article Sub-Template
-  * Blog Sub-Template
-  * Book Sub-Template
-  * Event Sub-Template
-  * Podcast Sub-Template
-  * Policy Paper Sub-Template
-  * Press Release Sub-Template
-  * Quoted Sub-Template
-  * Simple Page Sub-Template
+2. **Post Page Template** ✓✓ _Half Complete_ ✓ Breadcrumbs 
+  * Article Sub-Template ✓ Standard Header Image
+  * Blog Sub-Template ✓ Large Header Image ✓ Date  
+  * Book Sub-Template ✓ No Header Image Ever ✓ Breadcrumbs 
+  * Event Sub-Template ✓ Breadcrumbs 
+  * Podcast Sub-Template ✓ Breadcrumbs 
+  * Policy Paper Sub-Template ✓ Breadcrumbs 
+  * Press Release Sub-Template ✓ Breadcrumbs 
+  * Quoted Sub-Template ✓ Breadcrumbs 
 3. **Content Grid Template** ✓✓ _Half Complete_
 4. **Alphabetical Content Grid Template** ✓ _Design Complete, Starting Coding_
 5. **Bio Page Template** ✓ _Design Complete, Starting Coding_
@@ -32,6 +31,7 @@ Throughout our planning and build process, we have aimed at developing a website
 7. **Subscribe Template** ✓ _Design Complete, Starting Coding_
 8. **New America Weekly Landing Page Template** _Design Incomplete_
 9. **New America Weekly Post Template** _Design Incomplete_
+10. ** Simple Page Sub-Template
 
 Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars.
 
