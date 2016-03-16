@@ -12,34 +12,43 @@ Throughout our planning and build process, we have aimed at developing a website
 
 ## Templates
 
-1. **Landing Page Template**
-  * Homepage ✓✓✓ _90% Complete - requires final CSS tweaks_
-  * Program Homepage ✓✓✓ _60% Complete - requires subscription box, people box, about us, some changes to hero grid, mobile foldup_
-2. **Post Page Template** ✓✓ _Half Complete_ ✓ Breadcrumbs 
-  * Article Sub-Template ✓ Standard Header Image
-  * Blog Sub-Template ✓ Large Header Image ✓ Date  
-  * Book Sub-Template ✓ No Header Image Ever ✓ Breadcrumbs 
-  * Event Sub-Template ✓ Breadcrumbs 
-  * Podcast Sub-Template ✓ Breadcrumbs 
-  * Policy Paper Sub-Template ✓ Breadcrumbs 
-  * Press Release Sub-Template ✓ Breadcrumbs 
-  * Quoted Sub-Template ✓ Breadcrumbs 
-3. **Content Grid Template** ✓✓ _Half Complete_
-4. **Alphabetical Content Grid Template** ✓ _Design Complete, Starting Coding_
-5. **Bio Page Template** ✓ _Design Complete, Starting Coding_
-6. **Blog Landing Page Template** ✓ _Design Incomplete_
-7. **Subscribe Template** ✓ _Design Complete, Starting Coding_
-8. **New America Weekly Landing Page Template** _Design Incomplete_
-9. **New America Weekly Post Template** _Design Incomplete_
-10. ** Simple Page Sub-Template
+1. **Landing Page Template** (4 hours)
+  * Homepage ✓ 95% all components working, final CSS tweaks
+  * Program Homepage ✓ 95% all components working, final CSS tweaks
+2. **Post Page Template** - all need final CSS tweaks, changing template inheritance slightly (2 hour)
+  * Blog Sub-Template - needs larger header (2 hour)
+  * Book Sub-Template  ✓ done
+  * Event Sub-Template  ✓ done
+  * Podcast Sub-Template  ✓ done
+  * Policy Paper Sub-Template  ✓ done
+  * Press Release Sub-Template  ✓ done
+  * In The News Sub-Template  ✓ done
+3. **Content Grid Template** (JS- 2 days)
+  * Search Results - 50%, needs implementation #Ross
+  * Content Grid ✓ _75% Complete - all components working, final CSS tweaks_
+4. **Our People Content Grid Template** - (half a day) #Ross
+5. **Person Page Template** ✓ _Design Complete, Starting Coding_ (1 day) #Ross
+6. **Blog Landing Page Template** ✓ _Design Incomplete_ (half a day)
+7. **Subscribe Template** ✓ _Design Complete, Starting Coding_ Simple page template (1 day)
+8. **New America Weekly** (5 days) #Ross
+9. ** Simple Page Sub-Template (1 day) #Ross
+  * Jobs / Jazz API (2 days)
+  * Donate page assuming iframe (2 hours)
+
+* CSS editing (2 days)
+* Cross browser / testing / feedback implementation (10 days)
+* Extra days (3 days)
 
 Templates 1-6 have both **sidebar** and **no-sidebar** versions. Templates 7-9 do not ever appear with sidebars.
 
-Global components:
+Global components: (2 day)
 
-1. **Primary Navigation** ✓✓✓✓ _90% Complete_
+Overall: 3 weeks for core components (April 6), 1 week for NA Weekly (April 13), 2-3 weeks for testing/feedback (May 1)
+6-7 weeks from publication
+
+1. **Primary Navigation** ✓✓✓✓ _90% Complete_ - needs updated links, search icon 
 2. **Secondary Navigation** ✓✓✓✓ _90% Complete_
-3. **Mobile Navigation** ✓✓✓ _80% Complete_
+3. **Mobile Navigation** ✓✓✓ _80% Complete_ 
 4. **Footer** ✓✓✓✓ _90% Complete_
 
 ## Information Architecture
