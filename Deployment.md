@@ -20,3 +20,5 @@
 - Switch to master branch (make sure it’s remote master) ```git checkout master``` 
 - Sync master branch to staging branch ```git reset —-hard origin/staging``` 
 - Push up to production ```git push na-production master```
+
+Heroku Dashboard:  https://dashboard.heroku.com/apps/na-production
