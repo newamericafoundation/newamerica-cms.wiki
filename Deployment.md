@@ -1,5 +1,5 @@
 # Setup Heroku
-- Install [Heroku Toolbelt](toolbelt.heroku.com)
+- Install [Heroku Toolbelt](https://toolbelt.heroku.com)
 - Login with 
 ```heroku login```
 - Switch to staging branch 
