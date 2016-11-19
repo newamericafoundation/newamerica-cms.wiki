@@ -181,7 +181,9 @@ e.g: `widgetail.POSTS_LIST()`
 
 Open `/src/installed_widgets.js` and add the following line:
 
-`export {default as POSTS_LIST} from './widgets/posts_list/index';`
+```javascript
+export {default as POSTS_LIST} from './widgets/posts_list/index';
+```
 
 **DONE!** Now in your document, add an element with the id `widgetail__posts-list`
 to test out your widget!
