@@ -106,13 +106,13 @@ Unexpected error
 
   <h3 class="field-label">Query parameters</h3>
   <div class="field-items">
-    <div class="param">**program** (optional)</div>
+    <div class="param">program (optional)</div>
 
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by programs </div><div class="param">**subprogram** (optional)</div>
+    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by programs </div><div class="param">subprogram (optional)</div>
 
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by subprograms </div><div class="param">**role** (optional)</div>
+    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by subprograms </div><div class="param">role (optional)</div>
 
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by role&#39;s name name </div><div class="param">**name** (optional)</div>
+    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by role&#39;s name name </div><div class="param">name (optional)</div>
 
     <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by author&#39;s name </div>
   </div>  <!-- field-items -->
