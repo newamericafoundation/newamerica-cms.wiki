@@ -18,7 +18,7 @@
   <li><a href="#metaSubprogramsGet"><code><span class="http-method">get</span> /meta/subprogram</code></a></li>
   </ol>
 
-    <div class="method"><a name="postGet"/>
+    <div class="method"><a name="postGet"></a>
       <div class="method-path">
 
       <pre class="get"><code class="huge"><span class="http-method">get</span> /post</code></pre></div>
@@ -97,9 +97,9 @@
       Unexpected error
           <a href="#Error">Error</a>
     </div> <!-- method -->
-    <hr/>
 
-  <div class="method"><a name="authorGet"/>
+
+  <div class="method"><a name="authorGet"></a>
     <div class="method-path">
 
     <pre class="get"><code class="huge"><span class="http-method">get</span> /author</code></pre></div>
@@ -187,8 +187,8 @@
     Unexpected error
         <a href="#Error">Error</a>
   </div> <!-- method -->
-  <hr/>
-  <div class="method"><a name="metaGet"/>
+
+  <div class="method"><a name="metaGet"></a>
     <div class="method-path">
 
     <pre class="get"><code class="huge"><span class="http-method">get</span> /meta</code></pre></div>
@@ -246,9 +246,9 @@
     <h4 class="field-label">200</h4>
     Object of content_type, programs and subprograms
         <a href="#Meta">Meta</a>
-  </div> <!-- method -->
-  <hr/>
-  <div class="method"><a name="metaContentTypesGet"/>
+  </div>
+
+  <div class="method"><a name="metaContentTypesGet"></a>
     <div class="method-path">
 
     <pre class="get"><code class="huge"><span class="http-method">get</span> /meta/content_type</code></pre></div>
@@ -283,9 +283,8 @@
     List of all post content types
         <a href="#ContentType">ContentType</a>
   </div> <!-- method -->
-  <hr/>
 
-  <div class="method"><a name="metaProgramsGet"/>
+  <div class="method"><a name="metaProgramsGet"></a>
     <div class="method-path">
 
     <pre class="get"><code class="huge"><span class="http-method">get</span> /meta/program</code></pre></div>
@@ -336,9 +335,9 @@
     Unexpected error
         <a href="#Error">Error</a>
   </div> <!-- method -->
-  <hr/>
 
-    <div class="method"><a name="metaSubprogramGet"/>
+
+    <div class="method"><a name="metaSubprogramGet"></a>
       <div class="method-path">
 
       <pre class="get"><code class="huge"><span class="http-method">get</span> /meta/subprogram</code></pre></div>
@@ -381,7 +380,6 @@
       Unexpected error
           <a href="#Error">Error</a>
     </div> <!-- method -->
-    <hr/>
 
   <h2><a name="__Models">Models</a></h2>
   [ Jump to <a href="#__Methods">Methods</a> ]
