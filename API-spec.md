@@ -18,44 +18,37 @@
   <li><a href="#metaSubprogramsGet"><code><span class="http-method">get</span> /meta/subprogram</code></a></li>
   </ol>
 
-  <div class="method"><a name="postGet"></a>
-    <div class="method-path">
+<div class="method"><a name="postGet"></a>
+<div class="method-path">
 
-    <pre class="get"><code class="huge"><span class="http-method">get</span> /post</code></pre></div>
-    <div class="method-summary">Posts (<span class="nickname">postGet</span>)</div>
-    <div class="method-notes">All posts  </div>
+<pre class="get"><code class="huge"><span class="http-method">get</span> /post</code></pre></div>
+<div class="method-summary">Posts (<span class="nickname">postGet</span>)</div>
+<div class="method-notes">All posts  </div>
 
+<h3 class="field-label">Query parameters</h3>
+<div class="field-items">
+  <div class="param">**program** (optional)</div>
 
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param">**content_type** (optional)</div>
 
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param">**subprogram** (optional)</div>
 
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param">**after** (optional)</div>
 
-    <h3 class="field-label">Query parameters</h3>
-    <div class="field-items">
-      <div class="param">**program** (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param">**before** (optional)</div>
 
-      <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param">**content_type** (optional)</div>
-
-      <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param">**subprogram** (optional)</div>
-
-      <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param">**after** (optional)</div>
-
-      <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param">**before** (optional)</div>
-
-      <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive less than end date format: date</div>
-    </div>  <!-- field-items -->
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive less than end date format: date</div>
+</div>  <!-- field-items -->
 
 
-    <h3 class="field-label">Return type</h3>
-    <div class="return-type">
-      array[<a href="#Post">Post</a>]
+<h3 class="field-label">Return type</h3>
+<div class="return-type">
+  array[<a href="#Post">Post</a>]
+</div>
 
-    </div>
-
-    <!--Todo: process Response Object and its headers, schema, examples -->
-
-    <h3 class="field-label">Example data</h3>
-    <div class="example-data-content-type">Content-Type: application/json</div>
-    <pre class="example"><code>[ {
+<h3 class="field-label">Example data</h3>
+<div class="example-data-content-type">Content-Type: application/json</div>
+<pre class="example"><code>[ {
   "date" : "2000-01-23T04:56:07.000+00:00",
   "content_type" : {
     "api_name" : "aeiou",
@@ -80,23 +73,24 @@
   "subheading" : "aeiou",
   "url" : "aeiou",
   "story_image" : "aeiou"
-} ]</code></pre>
+} ]
+</code></pre>
 
-    <h3 class="field-label">Produces</h3>
-    This API call produces the following media types according to the <span class="header">Accept</span> request header;
-    the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-    <ul>
-      <li><code>application/json</code></li>
-    </ul>
+<h3 class="field-label">Produces</h3>
+  This API call produces the following media types according to the <span class="header">Accept</span> request header;
+  the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
+<ul>
+  <li><code>application/json</code></li>
+</ul>
 
-    <h3 class="field-label">Responses</h3>
-    <h4 class="field-label">200</h4>
-    An array of posts
+<h3 class="field-label">Responses</h3>
+<h4 class="field-label">200</h4>
+An array of posts
 
-    <h4 class="field-label">0</h4>
-    Unexpected error
-        <a href="#Error">Error</a>
-  </div> <!-- method -->
+<h4 class="field-label">0</h4>
+Unexpected error
+<a href="#Error">Error</a>
+</div>
 
 
 <div class="method"><a name="authorGet"></a>
