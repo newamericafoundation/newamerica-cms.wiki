@@ -1,4 +1,9 @@
-# Widgets in Wagtail with **Widgetail**
+# **[Widgetail](https://github.com/newamericafoundation/widgetail)**
+
+## Table of Contents
+- [React/Redux Basics](#basics)
+- [Example](#example)
+- [Widgetail Helper Components](#widgetail-components)
 
 ## Objective
 
@@ -13,11 +18,8 @@ Widgetail uses React/Redux to manage New America API interactions, maintain a co
 - Familiarity with [building components with React](https://facebook.github.io/react/docs/introducing-jsx.html)
 - Understanding of React's [Flux](https://facebook.github.io/flux/docs/overview.html) pattern as implemented by [Redux](http://redux.js.org/docs/introduction/ThreePrinciples.html)
 - Review New America's [API spec](API spec)
+- Local copy of [Widgetail](https://github.com/newamericafoundation/widgetail)
 
-#### Table of Contents
-- [React/Redux Basics](#basics)
-- [Example](#example)
-- [Widgetail Helper Components](#widgetail-components)
 
 ## React/Redux Basics<a name="basics"></a>
 
