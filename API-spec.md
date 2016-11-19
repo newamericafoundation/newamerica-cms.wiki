@@ -27,15 +27,15 @@
 
 <h3 class="field-label">Query parameters</h3>
 <div class="field-items">
-  <div class="param">**program** (optional)</div>
+  <div class="param">program (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param">**content_type** (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param">content_type (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param">**subprogram** (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param">subprogram (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param">**after** (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param">after (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param">**before** (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param">before (optional)</div>
 
   <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive less than end date format: date</div>
 </div>  <!-- field-items -->
