@@ -27,15 +27,15 @@
 
 <h3 class="field-label">Query parameters</h3>
 <div class="field-items">
-  <div class="param"><h5>program</h5> (optional)</div>
+  <div class="param"><h4>program</h4> (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param"><h5>content_type</h5> (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param"><h4>content_type</h4> (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param"><h5>subprogram</h5> (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param"><h4>subprogram</h4> (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param"><h5>after</h5> (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param"><h4>after</h4> (optional)</div>
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param"><h5>before</h5> (optional)</div>
+  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param"><h4>before</h4> (optional)</div>
 
   <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive less than end date format: date</div>
 </div>  <!-- field-items -->
@@ -106,13 +106,13 @@ Unexpected error
 
   <h3 class="field-label">Query parameters</h3>
   <div class="field-items">
-    <div class="param"><h5>program</h5> (optional)</div>
+    <div class="param"><h4>program</h4> (optional)</div>
 
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by programs </div><div class="param"><h5>subprogram</h5> (optional)</div>
+    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by programs </div><div class="param"><h4>subprogram</h4> (optional)</div>
 
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by subprograms </div><div class="param"><h5>role</h5> (optional)</div>
+    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by subprograms </div><div class="param"><h4>role</h4> (optional)</div>
 
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by role&#39;s name name </div><div class="param"><h5>name</h5> (optional)</div>
+    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by role&#39;s name name </div><div class="param"><h4>name</h4> (optional)</div>
 
     <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by author&#39;s name </div>
   </div>  <!-- field-items -->
