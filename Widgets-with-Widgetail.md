@@ -62,7 +62,7 @@ const WIDGET = 'POSTS_LIST';
 class Filter extends Component {
   render(){
     return (
-      <APIForm widget={WIDGET} content={'post'} eager={true}>
+      <APIForm widget={WIDGET} endpoint={'post'} eager={true}>
         <Select contentTypes={this.props.contentTypes}></Select>
       </APIForm>
     );
