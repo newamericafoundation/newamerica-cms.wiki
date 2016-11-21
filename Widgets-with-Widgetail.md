@@ -1,9 +1,10 @@
+**[See Widgetail repo](https://github.com/newamericafoundation/widgetail)**
+
 # Table of Contents
 - [React/Redux Basics](#reactredux-basics)
 - [Example](#example-simple-widget-for-listing-posts)
+- [Adding Your Own Reducers](#adding-your-own-reducers)
 - [Widgetail Helper Components](#widgetail-components)
-
-**[See Widgetail repo](https://github.com/newamericafoundation/widgetail)**
 
 # Objective
 
@@ -35,10 +36,10 @@ Phew! That's a lot of jargon! The following sections will hopefully provide some
 
 Widgetail provides a few [helper components](#widgetail-components) for interacting with external APIs, so there generally would be no need to write your own actions or reducers. The basic steps would then be:
 
-- [Define a component for fetching new data](#define-a-component-for-fetching-data)
-- [Define a component for rendering fetched data](#define-a-component-for-rendering-fetched-data)
-- [Setup widget for integration with Widgetail](#setup-widget-for-integration-with-widgetail)
-- [Integrate widget with Widgetail](#integrate-widget-with-widgetail)
+1. [Define a component for fetching new data](#define-a-component-for-fetching-data)
+2. [Define a component for rendering fetched data](#define-a-component-for-rendering-fetched-data)
+3. [Setup widget for integration with Widgetail](#setup-widget-for-integration-with-widgetail)
+4. [Integrate widget with Widgetail](#integrate-widget-with-widgetail)
 
 The following example walks through creating a simple widget that lists posts based on content type.
 
@@ -129,8 +130,8 @@ class PostsList extends Component {
   render() {
     return (
       <ul>{this.props.posts.map(post =>
-          <li key={post.id}>{post.title}</li>
-      )}</ul>
+          <li key={post.id}>{post.title}</li>)}
+      </ul>
     )
   }
 }
@@ -187,6 +188,28 @@ export {default as POSTS_LIST} from './widgets/posts_list/index';
 
 **DONE!** Now in your document, add an element with the id `widgetail__posts-list`
 to test out your widget!
+
+# Adding Your Own Reducers
+
+**It's important that the name of your reducer is unique from existing reducers `params` and `results`.**
+
+Before writing your own action creators, make sure you take advantage of some of the existing action creators in `/router/actions` before writing your own.
+
+- **setParam(&lt;Widget Name&gt;, {&lt;key&gt;, &lt;value&gt;})**: set a query parameter for your data
+- **setEndpoint(&lt;Widget Name&gt;, &lt;endpoint&gt;)**: set an endpoint for your data.
+- **fetch(&lt;Widget Name&gt;)**: fetch data for your widget based on widget's params. Results go to `state.results[<Widget Name>]`
+- **receiveResults(&lt;Widget Name&gt;, &lt;results&gt;)**: define data for your widget without fetching from an external resource
+
+Once you've defined your reducers, add them as a *single object* to your widget's [default exports](#setup-widget-for-integration-with-widgetail)
+
+```javascript
+import * as REDUCERS from './reducers';
+
+/// ... the rest of your settings
+
+export default { ID, NAME, APP, REDUCERS };
+
+```
 
 # Widgetail Components
 
