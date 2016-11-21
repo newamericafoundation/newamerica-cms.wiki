@@ -195,10 +195,10 @@ to test out your widget!
 
 Before writing your own action creators, make sure you take advantage of some of the existing action creators in `/router/actions` before writing your own.
 
-- **setParam(&lt;Widget Name&gt;, {&lt;key&gt;, &lt;value&gt;})**: set a query parameter for your data
-- **setEndpoint(&lt;Widget Name&gt;, &lt;endpoint&gt;)**: set an endpoint for your data.
-- **fetch(&lt;Widget Name&gt;)**: fetch data for your widget based on widget's params. Results go to `state.results[<Widget Name>]`
-- **receiveResults(&lt;Widget Name&gt;, &lt;results&gt;)**: define data for your widget without fetching from an external resource
+- **setParam(&lt;Widget Name&gt;, {&lt;key&gt;, &lt;value&gt;})**: set a query parameter for your widget's API call
+- **setEndpoint(&lt;Widget Name&gt;, &lt;endpoint&gt;)**: set an endpoint for your widget's API call
+- **fetch(&lt;Widget Name&gt;)**: make an API call for your widget based on widget's params. Results go to `state.results[<Widget Name>]`
+- **receiveResults(&lt;Widget Name&gt;, &lt;results&gt;)**: define data for your widget without fetching from an external resource. Results go to `state.results[<Widget Name>]`
 
 Once you've defined your reducers, add them as a *single object* to your widget's [default exports](#setup-widget-for-integration-with-widgetail)
 
