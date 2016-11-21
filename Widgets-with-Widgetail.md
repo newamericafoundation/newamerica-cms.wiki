@@ -45,7 +45,7 @@ The following example walks through creating a simple widget that lists posts ba
 
 ## Define a component for fetching data
 
-inside `/src/widgets` create a new directory with a the name `posts_list`.
+inside `/src/widgets` create a new directory with the name `posts_list`.
 
 Then create a file `component.fetch.js`:
 
