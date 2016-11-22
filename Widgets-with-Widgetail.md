@@ -220,11 +220,14 @@ A component that wraps elements in a `<div></div>` element and handles making AP
 - **setParam(&lt;key&gt;, &lt;value&gt;)**: set a query parameter for your API call
 - **setEndpoint(&lt;API endpoint&gt;)**: set the New America API endpoint *(options: `post`, `author`, or `meta`)*
 - **fetch()**: make an API call
+- **setBase(&lt;API base url&gt;)
 
-APIForm has 2 mandatory properties and 1 optional:
+APIForm has 2 mandatory properties and 2 optional:
 - **widget**: the name of the widget
 - **endpoint**: the New America API endpoint *(options: `post`, `author`, or `meta`)*
 - **eager** *(optional)*: Boolean property *(default: false)*. If set to true, API calls will be made whenever a parameter changes
+- **base** *(optional)*: Fetch data from an external API besides New America's CMS *(production default: '//newamerica.org/api/', development default: '//localhost:8000/api/')*.
+
 
 ## `APIForm`
 
