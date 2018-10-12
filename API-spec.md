@@ -1,7 +1,6 @@
 [Source](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/api)
 
 ---
-
 ## `/program`
 
 **function**
@@ -45,7 +44,6 @@ _none_
 ```
 
 ---
-
 ## `/subprogram`
 
 **function**
@@ -79,7 +77,6 @@ _none_
 ```
 
 ---
-
 ## `/program/:programId`
 
 **function**
@@ -186,8 +183,6 @@ _none_
 ```
 
 ---
-
-
 ## `/subprogram/:subprogramId`
 
 **function**
@@ -300,7 +295,6 @@ _none_
 ```
 
 ---
-
 ## `/post`
 
 **function**
@@ -318,7 +312,7 @@ returns list of posts
 | author_slug              | author slug                                                                                     | string            |
 | after                    | find posts after a given date (inclusive)                                                       | date (YYYY-MM-DD) |
 | before                   | find posts before a given date (inclusive)                                                      | date (YYYY-MM-DD) |
-| content_type             | filter by content_type (report, blogpost, event, book, weeklyarticle, press_release, quoted )   | string            |
+| content_type             | filter by content_type (report, blogpost, event, book, weeklyarticle, pressrelease, quoted )   | string            |
 | other_content_type_title | filter by a programs [custom content type](https://link_program-custom_content_type_model_docs) | string            |
 | category                 | filter by category of custom content type(https://link_to_program_category_model_docs)          | string            |
 | topic_id                 | id for a topic                                                                                  | integer           |
@@ -393,7 +387,6 @@ returns list of posts
 ```
 
 ---
-
 ## `/event`
 
 **function**
@@ -474,7 +467,6 @@ returns list of events
 ```
 
 ---
-
 ## `/topic`
 
 **function**
@@ -548,7 +540,6 @@ returns all topics in its subtopic for a given program
 ```
 
 ---
-
 ## `/topic/:topicId`
 
 **returns**
@@ -624,23 +615,198 @@ returns all topics in its subtopic for a given program
 ```
 
 ---
-
 ## `/author`
 
----
+**function**
 
+return list of authors
+
+**parameter**
+
+
+| parameter               | description                                                                                     | data type         |
+|:-----------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
+| id                      | id of post                                                                                      | integer           |
+| slug                    | id of post                                                                                      | integer           |
+| program_id               | id of program                                                                                   | integer           |
+| subprogram_id            | id of subprogram                                                                                | integer           |
+| role             | slug of program                                                                                 | bool           |
+| leadership              | is author on leadership team                                        | string            |
+| topic_id                    | id of topic author is expert in                                               | integer |
+| former                  | results filter out former staff by default, mark true to return former staff only | date (YYYY-MM-DD) |
+| include_fellows | | |
+
+
+
+**returns**
+
+```json
+
+  "count": 169,
+  "next": "https://staging.newamerica.org/api/author/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": 662,
+      "first_name": "Kevin",
+      "last_name": "Carey",
+      "position": "Vice President, Education Policy and Knowledge Management",
+      "role": "Program Staff",
+      "short_bio": "<p></p>",
+      "profile_image": "https://,,.jpg",
+      "url": "/our-people/kevin-carey/",
+      "leadership": true,
+      "full_name": "Kevin Carey",
+      "former": false,
+      "expertise": [
+        21189,
+        ...
+      ],
+      "group": "()"
+    },
+    ...
+  ]
+}
+```
+
+
+---
 ## `/fellow`
 
 ---
-
-## `/report`
-
----
-
 ## `/report/:reportId`
 
----
+**function**
 
+gets detail for a single report
+
+**parameters**
+
+_none_
+
+**returns**
+
+```json
+{
+  "id": 21157,
+  "title": "The Idealized Internet vs. Internet Realities (Version 1.0)",
+  "subheading": "Analytical Framework for Assessing the Freedom, Openness, Interoperability, Security, and Resiliency of the Global Internet",
+  "date": "2018-07-26",
+  "content_type": {
+    "id": 20268,
+    "name": "Report",
+    "title": "Reports",
+    "api_name": "report",
+    "url": "/cybersecurity-initiative/reports/",
+    "slug": "reports"
+  },
+  "featured_sections": [
+
+  ],
+  "authors": [
+    {
+      "id": 973,
+      "first_name": "Robert",
+      "last_name": "Morgus",
+      "position": "Sr. Policy Analyst, Cybersecurity Initiative and Deputy Director, FIU-New America C2B Partnership",
+      "role": "Program Staff",
+      "short_bio": "<p><b>Robert Morgus</b> is a senior policy analyst with New America’s Cybersecurity Initiative and International Security program and the deputy director of the FIU-New America C2B Partnership. <br/></p>",
+      "profile_image": "https://na-staging.s3.amazonaws.com/images/robert-morgus_person_image.2e16d0ba.fill-200x200.jpg",
+      "url": "/our-people/robert-morgus/",
+      "leadership": false,
+      "full_name": "Robert Morgus",
+      "former": false,
+      "expertise": [
+
+      ],
+      "group": null
+    },
+    {
+      "id": 20729,
+      "first_name": "Justin",
+      "last_name": "Sherman",
+      "position": "",
+      "role": "External Author/Former Staff",
+      "short_bio": "<p><b>Justin Sherman</b> is an intern with New America's Cybersecurity Initiative, researching Internet governance and working on the Humans of Cybersecurity project.</p>",
+      "profile_image": "https://na-staging.s3.amazonaws.com/images/shermanheadshotcolor.2e16d0ba.fill-200x200.png",
+      "url": "/our-people/justin-sherman/",
+      "leadership": false,
+      "full_name": "Justin Sherman",
+      "former": false,
+      "expertise": [
+
+      ],
+      "group": null
+    }
+  ],
+  "programs": [
+    {
+      "id": 39,
+      "name": "Cybersecurity Initiative",
+      "url": "/cybersecurity-initiative/",
+      "slug": "cybersecurity-initiative"
+    }
+  ],
+  "subprograms": [
+
+  ],
+  "url": "/cybersecurity-initiative/reports/idealized-internet-vs-internet-realities/",
+  "story_excerpt": "An analytical framework for assessing the freedom, openness, interoperability, security, and resiliency of the global internet.",
+  "story_image": {
+    "url": "https://na-staging.s3.amazonaws.com/images/shutterstock_736294369.2e16d0ba.fill-1300x630.jpg",
+    "height": 486,
+    "width": 1000,
+    "source": "Shutterstock"
+  },
+  "topics": [
+
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "hide_title": false,
+      "number": 2,
+      "slug": "introduction",
+      "body": "<div></div>",
+      "subsections": [
+        {
+          "title": "Subsection",
+          "slug": "subsection",
+          "url": "/cybersecurity-initiative/reports/idealized-internet-vs-internet-realities/analysis-tensions/#subsection"
+
+        },
+        ...
+      ],
+      "url": "/cybersecurity-initiative/reports/idealized-internet-vs-internet-realities/introduction"
+    },
+    ...
+  ],
+  "endnotes": [
+    {
+      "number": "1",
+      "note": "<p>Network Reliability and Interoperability Council VI: Focus Group 3, “Network Interoperability,” 2003, https://transition.fcc.gov/nric/nric-6/fg3-report.pdf, 3.</p>"
+    },
+    ...
+  ],
+  "story_image_thumbnail": "https://...fill-30x14.jpg",
+  "search_description": "",
+  "data_project_external_script": null,
+  "attachments": [
+    {
+      "title": "Downloadable file",
+      "url": "https://...",
+      "size": 10,
+      "type": "PDF"
+    },
+    ...
+  ],
+  "acknowledgments": "<p></p>",
+  "abstract": "<p></p>"
+}
+```
+
+
+---
 ## `/weekly`
 
 **function**
@@ -674,7 +840,6 @@ _none_
 ```
 
 ---
-
 ## `/weekly/:weeklyId`
 
 **function**
