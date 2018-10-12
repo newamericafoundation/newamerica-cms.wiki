@@ -2,7 +2,9 @@
 
 [Source](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/api)
 
-### /program
+---
+
+## /program
 
 **function**
 
@@ -44,8 +46,9 @@ _none_
 
 ```
 
+---
 
-### /subprogram
+## /subprogram
 
 **function**
 
@@ -77,7 +80,9 @@ _none_
 }
 ```
 
-### /program/:programId
+---
+
+## /program/:programId
 
 **function**
 
@@ -182,7 +187,10 @@ _none_
 }
 ```
 
-### /subprogram/:subprogramId
+---
+
+
+## /subprogram/:subprogramId
 
 **function**
 
@@ -293,8 +301,9 @@ _none_
 }
 ```
 
+---
 
-### /post
+## /post
 
 **function**
 
@@ -385,7 +394,9 @@ returns list of posts
   }
 ```
 
-### /event
+---
+
+## /event
 
 **function**
 
@@ -464,7 +475,9 @@ returns list of events
   }
 ```
 
-### /topic
+---
+
+## /topic
 
 **function**
 
@@ -536,7 +549,9 @@ returns all topics in its subtopic for a given program
 }
 ```
 
-### /topic/:topicId
+---
+
+## /topic/:topicId
 
 **returns**
 
@@ -610,15 +625,25 @@ returns all topics in its subtopic for a given program
 }
 ```
 
-### /author
+---
 
-### /fellow
+## /author
 
-### /report
+---
 
-### /report/:reportId
+## /fellow
 
-### /weekly
+---
+
+## /report
+
+---
+
+## /report/:reportId
+
+---
+
+## /weekly
 
 **function**
 
@@ -650,7 +675,9 @@ _none_
 }
 ```
 
-### /weekly/:weeklyId
+---
+
+## /weekly/:weeklyId
 
 **function**
 
