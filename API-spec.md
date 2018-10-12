@@ -201,7 +201,7 @@ _none_
 **returns**
 
 ```json
-
+{
   "id": 17581,
   "name": "Humans of Cybersecurity",
   "story_grid": {
