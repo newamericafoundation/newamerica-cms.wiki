@@ -1,476 +1,710 @@
-<html>
-  <h1>New America API</h1>
-    <div class="app-desc">An API for accessing New America's CMS data</div>
-    <div class="app-desc">Version: 1.0.0</div>
-    <div class="app-desc">BasePath:/api</div>
-  <h2>Access</h2>
-  <h2><a name="__Methods">Methods</a></h2>
-  [ Jump to <a href="#__Models">Models</a> ]
+# API Spec
 
-  <h2>Table of Contents </h2>
-  <div class="method-summary"></div>
-  <ol>
-  <li><a href="#postGet"><code><span class="http-method">get</span> /post</code></a></li>
-  <li><a href="#authorGet"><code><span class="http-method">get</span> /author</code></a></li>
-  <li><a href="#metaGet"><code><span class="http-method">get</span> /meta</code></a></li>
-  <li><a href="#metaContentTypesGet"><code><span class="http-method">get</span> /meta/content</code></a></li>
-  <li><a href="#metaProgramsGet"><code><span class="http-method">get</span> /meta/program</code></a></li>
-  <li><a href="#metaSubprogramsGet"><code><span class="http-method">get</span> /meta/subprogram</code></a></li>
-  </ol>
+[Source](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/api)
 
-<div class="method"><a name="postGet"></a>
-<div class="method-path">
+### /program
 
-<pre class="get"><code class="huge"><span class="http-method">get</span> /post</code></pre></div>
-<div class="method-summary">Posts (<span class="nickname">postGet</span>)</div>
-<div class="method-notes">All posts  </div>
+**function**
 
-<h3 class="field-label">Query parameters</h3>
-<div class="field-items">
-  <div class="param"><h4>program</h4> (optional)</div>
+returns list of all programs
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit by parent program </div><div class="param"><h4>content_type</h4> (optional)</div>
+**parameters**
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; type of content </div><div class="param"><h4>subprogram</h4> (optional)</div>
+_none_
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; associate subprogram </div><div class="param"><h4>after</h4> (optional)</div>
+**returns**
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive greater than start date format: date</div><div class="param"><h4>before</h4> (optional)</div>
+```json
+{
+  "count": 16,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 14,
+      "name": "Better Life Lab",
+      "title": "Better Life Lab",
+      "description": "...",
+      "url": "/better-life-lab/",
+      "logo": "",
+      "slug": "better-life-lab",
+      "subprograms": null,
+      "subscriptions": [
+        {
+          "id": 20234,
+          "title": "Better Life Lab Newsletters & Events",
+          "ListID": "ac0721427fe250c9bfe10f98fa7fe725",
+          "SegmentID": "Better Life Lab Newsletters & Events"
+        }
+      ]
+    },
+    ...
+  ]
+}
 
-  <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; inclusive less than end date format: date</div>
-</div>  <!-- field-items -->
+```
 
 
-<h3 class="field-label">Return type</h3>
-<div class="return-type">
-  array[<a href="#Post">Post</a>]
-</div>
+### /subprogram
 
-<h3 class="field-label">Example data</h3>
-<div class="example-data-content-type">Content-Type: application/json</div>
-<pre class="example"><code>[ {
-  "date" : "2000-01-23T04:56:07.000+00:00",
-  "content_type" : {
-    "api_name" : "aeiou",
-    "name" : "aeiou"
+**function**
+
+returns list of all subprograms
+
+**parameters**
+
+_none_
+
+
+**returns**
+
+```json
+{
+  "count": 44,
+  "next": "https://www.newamerica.org/api/subprogram/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": 68,
+      "name": "Better Banking Project",
+      "url": "/economic-growth/better-banking-project/",
+      "title": "Better Banking Project",
+      "slug": "better-banking-project",
+      "type": "Initiative"
+    },
+    ...
+  ]
+}
+```
+
+### /program/:programId
+
+**function**
+
+returns details about program for use on program homepages
+
+**parameters**
+
+_none_
+
+**returns**
+
+```json
+{
+  "id": 14,
+  "name": "Better Life Lab",
+  "title": "Better Life Lab",
+  "story_grid": {
+    "count": 9,
+    "pages": [
+      {
+        "id": 21618,
+        "title": "Sexual Harassment: A Severe and Pervasive Problem",
+        "url": "/better-life-lab/reports/sexual-harassment-severe-and-pervasive-problem/",
+        "slug": "sexual-harassment-severe-and-pervasive-problem",
+        "content_type": {
+          "id": 20138,
+          "name": "Report",
+          "title": "Reports",
+          "api_name": "report",
+          "url": "/better-life-lab/reports/",
+          "slug": "reports"
+        },
+        "story_image": {
+          "width": 925,
+          "height": 430,
+          "url": "https://..."
+        },
+        "story_excerpt": "...",
+        "story_image_thumbnail": {
+          "width": 32,
+          "height": 15,
+          "url": "https://..."
+        }
+      },
+      ...
+    ]
   },
-  "story_excerpt" : "aeiou",
-  "id" : "aeiou",
-  "programs" : [ {
-    "name" : "aeiou",
-    "description" : "aeiou",
-    "logo" : "aeiou",
-    "id" : "aeiou",
-    "subprograms" : [ {
-      "name" : "aeiou",
-      "id" : "aeiou",
-      "url" : "aeiou"
-    } ],
-    "url" : "aeiou"
-  } ],
-  "subprograms" : [ "" ],
-  "title" : "aeiou",
-  "subheading" : "aeiou",
-  "url" : "aeiou",
-  "story_image" : "aeiou"
-} ]
-</code></pre>
-
-<h3 class="field-label">Produces</h3>
-  This API call produces the following media types according to the <span class="header">Accept</span> request header;
-  the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-<ul>
-  <li><code>application/json</code></li>
-</ul>
-
-<h3 class="field-label">Responses</h3>
-<h4 class="field-label">200</h4>
-An array of posts
-
-<h4 class="field-label">0</h4>
-Unexpected error
-<a href="#Error">Error</a>
-</div>
-
-
-<div class="method"><a name="authorGet"></a>
-  <div class="method-path">
-
-  <pre class="get"><code class="huge"><span class="http-method">get</span> /author</code></pre></div>
-  <div class="method-summary">Author Bio (<span class="nickname">authorGet</span>)</div>
-  <div class="method-notes"></div>
-
-
-
-
-
-  <h3 class="field-label">Query parameters</h3>
-  <div class="field-items">
-    <div class="param"><h4>program</h4> (optional)</div>
-
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by programs </div><div class="param"><h4>subprogram</h4> (optional)</div>
-
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; limit authors by subprograms </div><div class="param"><h4>role</h4> (optional)</div>
-
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by role&#39;s name name </div><div class="param"><h4>name</h4> (optional)</div>
-
-    <div class="param-desc"><span class="param-type">Query Parameter</span> &mdash; search by author&#39;s name </div>
-  </div>  <!-- field-items -->
-
-
-  <h3 class="field-label">Return type</h3>
-  <div class="return-type">
-    array[<a href="#Author">Author</a>]
-
-  </div>
-
-  <!--Todo: process Response Object and its headers, schema, examples -->
-
-  <h3 class="field-label">Example data</h3>
-  <div class="example-data-content-type">Content-Type: application/json</div>
-  <pre class="example"><code>[ {
-"profile_image" : "aeiou",
-"full_name" : "aeiou",
-"role" : "aeiou",
-"short_bio" : "aeiou",
-"last_name" : "aeiou",
-"long_bio" : "aeiou",
-"id" : "aeiou",
-"position" : "aeiou",
-"first_name" : "aeiou",
-"posts" : [ {
-  "date" : "2000-01-23T04:56:07.000+00:00",
-  "content_type" : {
-    "api_name" : "aeiou",
-    "name" : "aeiou"
+  "description": "...",
+  "url": "/better-life-lab/",
+  "subprograms": null,
+  "slug": "better-life-lab",
+  "content_types": [
+    {
+      "id": 16,
+      "url": "/better-life-lab/articles/",
+      "slug": "articles",
+      "title": "Articles",
+      "api_name": "article",
+      "name": "Article/Op-Ed"
+    },
+    ...
+  ],
+  "subpages": [
+    {
+      "id": 15,
+      "slug": "global-gender-parity-initiative",
+      "url": "/better-life-lab/global-gender-parity-initiative/",
+      "title": "Global Gender Parity Initiative",
+      "search_description": ""
+    },
+    ...
+  ],
+  "logo": "",
+  "about": {
+    "id": 21369,
+    "url": "/better-life-lab/about/",
+    "slug": "about",
+    "body": "<div></div>",
+    "title": "About Us",
+    "subpages": [
+      {
+        "id": 21370,
+        "url": "/better-life-lab/about/advisory-council/",
+        "slug": "advisory-council",
+        "body": "<div></div>",
+        "title": "BLL Council"
+      }
+      ...
+    ]
   },
-  "story_excerpt" : "aeiou",
-  "id" : "aeiou",
-  "programs" : [ {
-    "name" : "aeiou",
-    "description" : "aeiou",
-    "logo" : "aeiou",
-    "id" : "aeiou",
-    "subprograms" : [ {
-      "name" : "aeiou",
-      "id" : "aeiou",
-      "url" : "aeiou"
-    } ],
-    "url" : "aeiou"
-  } ],
-  "subprograms" : [ "" ],
-  "title" : "aeiou",
-  "subheading" : "aeiou",
-  "url" : "aeiou",
-  "story_image" : "aeiou"
-} ]
-} ]</code></pre>
+  "subscriptions": [
+    {
+      "id": 20234,
+      "title": "Better Life Lab Newsletters & Events",
+      "ListID": "abcedfg",
+      "SegmentID": "Better Life Lab Newsletters & Events"
+    }
+  ],
+  "topics": true,
+  "hide_subscription_card": false,
+  "subscription_card_text": ""
+}
+```
 
-  <h3 class="field-label">Produces</h3>
-  This API call produces the following media types according to the <span class="header">Accept</span> request header;
-  the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-  <ul>
-    <li><code>application/json</code></li>
-  </ul>
+### /subprogram/:subprogramId
 
-  <h3 class="field-label">Responses</h3>
-  <h4 class="field-label">200</h4>
-  An array of authors
+**function**
 
-  <h4 class="field-label">0</h4>
-  Unexpected error
-      <a href="#Error">Error</a>
-</div> <!-- method -->
+return subprogram details
 
-<div class="method"><a name="metaGet"></a>
-  <div class="method-path">
+**parameters**
 
-  <pre class="get"><code class="huge"><span class="http-method">get</span> /meta</code></pre></div>
-  <div class="method-summary">Meta Data (<span class="nickname">metaGet</span>)</div>
-  <div class="method-notes">Get data about content types, programs and subprograms</div>
+_none_
 
+**returns**
 
+```json
 
-
-
-
-
-  <h3 class="field-label">Return type</h3>
-  <div class="return-type">
-    <a href="#Meta">Meta</a>
-
-  </div>
-
-  <!--Todo: process Response Object and its headers, schema, examples -->
-
-  <h3 class="field-label">Example data</h3>
-  <div class="example-data-content-type">Content-Type: application/json</div>
-  <pre class="example"><code>{
-"content_types" : [ {
-  "api_name" : "aeiou",
-  "name" : "aeiou"
-} ],
-"programs" : [ {
-  "name" : "aeiou",
-  "description" : "aeiou",
-  "logo" : "aeiou",
-  "id" : "aeiou",
-  "subprograms" : [ {
-    "name" : "aeiou",
-    "id" : "aeiou",
-    "url" : "aeiou"
-  } ],
-  "url" : "aeiou"
-} ],
-"subprograms" : [ {
-  "name" : "aeiou",
-  "parent_programs" : [ "" ],
-  "id" : "aeiou"
-} ]
-}</code></pre>
-
-  <h3 class="field-label">Produces</h3>
-  This API call produces the following media types according to the <span class="header">Accept</span> request header;
-  the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-  <ul>
-    <li><code>application/json</code></li>
-  </ul>
-
-  <h3 class="field-label">Responses</h3>
-  <h4 class="field-label">200</h4>
-  Object of content_type, programs and subprograms
-      <a href="#Meta">Meta</a>
-</div>
-
-<div class="method"><a name="metaContentTypesGet"></a>
-  <div class="method-path">
-
-  <pre class="get"><code class="huge"><span class="http-method">get</span> /meta/content_type</code></pre></div>
-  <div class="method-summary">Content Types (<span class="nickname">metaContentTypesGet</span>)</div>
-  <div class="method-notes">get list of all content types</div>
-
-
-  <h3 class="field-label">Return type</h3>
-  <div class="return-type">
-    <a href="#ContentType">ContentType</a>
-
-  </div>
-
-  <!--Todo: process Response Object and its headers, schema, examples -->
-
-  <h3 class="field-label">Example data</h3>
-  <div class="example-data-content-type">Content-Type: application/json</div>
-  <pre class="example"><code>{
-"api_name" : "aeiou",
-"name" : "aeiou"
-}</code></pre>
-
-  <h3 class="field-label">Produces</h3>
-  This API call produces the following media types according to the <span class="header">Accept</span> request header;
-  the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-  <ul>
-    <li><code>application/json</code></li>
-  </ul>
-
-  <h3 class="field-label">Responses</h3>
-  <h4 class="field-label">200</h4>
-  List of all post content types
-      <a href="#ContentType">ContentType</a>
-</div> <!-- method -->
-
-<div class="method"><a name="metaProgramsGet"></a>
-  <div class="method-path">
-
-  <pre class="get"><code class="huge"><span class="http-method">get</span> /meta/program</code></pre></div>
-  <div class="method-summary">Programs (<span class="nickname">metaProgramsGet</span>)</div>
-  <div class="method-notes">get list of all programs</div>
-
-  <h3 class="field-label">Return type</h3>
-  <div class="return-type">
-    <a href="#Program">Program</a>
-
-  </div>
-
-  <!--Todo: process Response Object and its headers, schema, examples -->
-
-  <h3 class="field-label">Example data</h3>
-  <div class="example-data-content-type">Content-Type: application/json</div>
-  <pre class="example"><code>{
-"name" : "aeiou",
-"description" : "aeiou",
-"logo" : "aeiou",
-"id" : "aeiou",
-"subprograms" : [ {
-  "name" : "aeiou",
-  "id" : "aeiou",
-  "url" : "aeiou"
-} ],
-"url" : "aeiou"
-}</code></pre>
-
-  <h3 class="field-label">Produces</h3>
-  This API call produces the following media types according to the <span class="header">Accept</span> request header;
-  the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-  <ul>
-    <li><code>application/json</code></li>
-  </ul>
-
-  <h3 class="field-label">Responses</h3>
-  <h4 class="field-label">200</h4>
-  Program list information
-      <a href="#Program">Program</a>
-  <h4 class="field-label">0</h4>
-  Unexpected error
-      <a href="#Error">Error</a>
-</div> <!-- method -->
+  "id": 17581,
+  "name": "Humans of Cybersecurity",
+  "story_grid": {
+    "count": 6,
+    "pages": [
+      {
+        "id": 20834,
+        "title": "Colleges, It's Time for a General Technology Class",
+        "url": "/cybersecurity-initiative/blog/colleges-its-time-general-technology-class/",
+        "slug": "colleges-its-time-general-technology-class",
+        "content_type": {
+          "id": 42,
+          "name": "Blog Post",
+          "title": "Blog",
+          "api_name": "blogpost",
+          "url": "/cybersecurity-initiative/blog/",
+          "slug": "blog"
+        },
+        "story_image": {
+          "width": 925,
+          "height": 430,
+          "url": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_763450642.2e16d0ba.fill-925x430.jpg"
+        },
+        "story_excerpt": "We need to equip students of all disciplines with the skills to learn, analyze, and innovate in the world of digital technology.",
+        "story_image_thumbnail": {
+          "width": 32,
+          "height": 15,
+          "url": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_763450642.2e16d0ba.fill-32x15.jpg"
+        }
+      },
+      ...
+    ]
+  },
+  "parent_programs": [
+    {
+      "id": 39,
+      "name": "Cybersecurity Initiative",
+      "url": "/cybersecurity-initiative/",
+      "slug": "cybersecurity-initiative",
+      "title": "Cybersecurity Initiative"
+    }
+  ],
+  "url": "/cybersecurity-initiative/humans-of-cybersecurity/",
+  "slug": "humans-of-cybersecurity",
+  "content_types": [
+    {
+      "id": 17605,
+      "url": "/cybersecurity-initiative/humans-of-cybersecurity/blog/",
+      "slug": "blog",
+      "title": "#HumansOfCybersecurity Blog",
+      "api_name": "blogpost",
+      "name": "Blog Post"
+    }
+  ],
+  "description": "...",
+  "subpages": [
+    {
+      "id": 21423,
+      "slug": "about",
+      "url": "/cybersecurity-initiative/humans-of-cybersecurity/about/",
+      "title": "About Us",
+      "search_description": ""
+    }
+  ],
+  "about": {
+    "id": 21423,
+    "url": "/cybersecurity-initiative/humans-of-cybersecurity/about/",
+    "slug": "about",
+    "body": "<div></div>",
+    "title": "About Us",
+    "subpages": [
+      {
+        "id": 21423,
+        "url": "/cybersecurity-initiative/humans-of-cybersecurity/about/supage",
+        "slug": "subpage",
+        "body": "<div></div>",
+        "title": "Subpage"
+      },
+      ...
+    ]
+  },
+  "title": "Humans of Cybersecurity",
+  "subscriptions": [
+    {
+      "id": 20252,
+      "title": "Humans of Cybersecurity",
+      "ListID": "ac0",
+      "SegmentID": "Humans of Cybersecurity",
+      "alternate_title": "Humans of Cybersecurity Newsletters & Events"
+    },
+    ...
+  ],
+  "hide_subscription_card": false,
+  "subscription_card_text": ""
+}
+```
 
 
-  <div class="method"><a name="metaSubprogramGet"></a>
-    <div class="method-path">
+### /post
 
-    <pre class="get"><code class="huge"><span class="http-method">get</span> /meta/subprogram</code></pre></div>
-    <div class="method-summary">Subprograms (<span class="nickname">metaSubprogramGet</span>)</div>
-    <div class="method-notes">get list of all subprograms</div>
+**function**
 
-    <h3 class="field-label">Return type</h3>
-    <div class="return-type">
-      <a href="#Subprogram">Subprogram</a>
+returns list of posts
 
-    </div>
+**parameters**
 
-    <!--Todo: process Response Object and its headers, schema, examples -->
+| parameter                | description                                                                                     | data type         |
+|:------------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
+| id                       | id of post                                                                                      | integer           |
+| program_id               | id of program                                                                                   | integer           |
+| subprogram_id            | id of subprogram                                                                                | integer           |
+| author_id                | id of author                                                                                    | string            |
+| author_slug              | author slug                                                                                     | string            |
+| after                    | find posts after a given date (inclusive)                                                       | date (YYYY-MM-DD) |
+| before                   | find posts before a given date (inclusive)                                                      | date (YYYY-MM-DD) |
+| content_type             | filter by content_type (report, blogpost, event, book, weeklyarticle, press_release, quoted )   | string            |
+| other_content_type_title | filter by a programs [custom content type](https://link_program-custom_content_type_model_docs) | string            |
+| category                 | filter by category of custom content type(https://link_to_program_category_model_docs)          | string            |
+| topic_id                 | id for a topic                                                                                  | integer           |
 
-    <h3 class="field-label">Example data</h3>
-    <div class="example-data-content-type">Content-Type: application/json</div>
-    <pre class="example"><code>{
-  "name" : "aeiou",
-  "id" : "aeiou",
-  "url": "aeiou",
-  "parent_programs" : [ {
-    "name" : "aeiou",
-    "id" : "aeiou",
-    "url" : "aeiou"
-  } ]
-}</code></pre>
+**returns**
 
-    <h3 class="field-label">Produces</h3>
-    This API call produces the following media types according to the <span class="header">Accept</span> request header;
-    the media type will be conveyed by the <span class="heaader">Content-Type</span> response header.
-    <ul>
-      <li><code>application/json</code></li>
-    </ul>
+```json
+{
+  "count": 2000,
+  "next": "https://www.newamerica.org/api/post/?page=2&subprogram_id=131",
+  "previous": null,
+  "results": [
+    {
+      "id": 21894,
+      "title": "New Spending Bill Boosts Funding for Key ECE Programs",
+      "subheading": "Congress votes to increase funding of federal early care and education programs for fiscal year 2019",
+      "date": "2018-10-08",
+      "content_type": {
+        "id": 61,
+        "name": "Blog Post",
+        "title": "EdCentral",
+        "api_name": "blogpost",
+        "url": "/education-policy/edcentral/",
+        "slug": "edcentral"
+      },
+      "authors": [
+        {
+          "id": 146,
+          "first_name": "Aaron",
+          "last_name": "Loewenberg",
+          "position": "Policy Analyst, Education Policy Program",
+          "role": "Program Staff",
+          "short_bio": "<p></p>",
+          "profile_image": "https://...",
+          "url": "/our-people/aaron-loewenberg/",
+          "leadership": false,
+          "full_name": "Aaron Loewenberg",
+          "former": false,
+          "expertise": [
+            21185,
+          ],
+          "group": null
+        }
+      ],
+      "programs": [
+        {
+          "id": 59,
+          "name": "Education Policy",
+          "url": "/education-policy/",
+          "slug": "education-policy"
+        }
+      ],
+      "subprograms": [
+        {
+          "id": 131,
+          "name": "Early & Elementary Education",
+          "url": "/education-policy/early-elementary-education-policy/",
+          "slug": "early-elementary-education-policy"
+        }
+      ],
+      "url": "/education-policy/edcentral/new-spending-bill-boosts-funding-key-ece-programs/",
+      "story_excerpt": "...",
+      "story_image": "https://...",
+      "topics": [
+        1537,
+      ],
+      "seo_title": ""
+    },
+    ...
+    ]
+  }
+```
 
-    <h3 class="field-label">Responses</h3>
-    <h4 class="field-label">200</h4>
-    Program list information
-        <a href="#Program">Program</a>
-    <h4 class="field-label">0</h4>
-    Unexpected error
-        <a href="#Error">Error</a>
-  </div> <!-- method -->
+### /event
 
-<h2><a name="__Models">Models</a></h2>
-[ Jump to <a href="#__Methods">Methods</a> ]
+**function**
 
-<h2>Table of Contents</h2>
-<ol>
-  <li><a href="#Author"><code>Author</code></a></li>
-  <li><a href="#ContentType"><code>ContentType</code></a></li>
-  <li><a href="#Error"><code>Error</code></a></li>
-  <li><a href="#Meta"><code>Meta</code></a></li>
-  <li><a href="#Post"><code>Post</code></a></li>
-  <li><a href="#Post_content_type"><code>Post_content_type</code></a></li>
-  <li><a href="#Program"><code>Program</code></a></li>
-  <li><a href="#Program_subprograms"><code>Program_subprograms</code></a></li>
-  <li><a href="#Subprogram"><code>Subprogram</code></a></li>
-</ol>
+returns list of events
 
-<div class="model">
-  <h3 class="field-label"><a name="Author">Author</a> </h3>
-  <div class="field-items">
-    <div class="param">id (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> unique id </div>
-<div class="param">full_name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> full name of author </div>
-<div class="param">first_name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> author&#39;s first name </div>
-<div class="param">last_name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> author&#39;s last name </div>
-<div class="param">profile_image (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> absolute path to author&#39;s image </div>
-<div class="param">role (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> e.g executive, central </div>
-<div class="param">short_bio (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">long_bio (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">position (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> position at new america </div>
-<div class="param">posts (optional)</div><div class="param-desc"><span class="param-type"><a href="#Post">array[Post]</a></span>  </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="ContentType">ContentType</a> </h3>
-  <div class="field-items">
-    <div class="param">api_name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> api name used for querying content types </div>
-<div class="param">name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> human-friendly name </div>
-  </div>  <!-- fieeld-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Error">Error</a> </h3>
-  <div class="field-items">
-    <div class="param">code (optional)</div><div class="param-desc"><span class="param-type"><a href="#integer">Integer</a></span>  format: int32</div>
-<div class="param">message (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">fields (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Meta">Meta</a> </h3>
-  <div class="field-items">
-    <div class="param">programs (optional)</div><div class="param-desc"><span class="param-type"><a href="#Program">array[Program]</a></span>  </div>
-<div class="param">subprograms (optional)</div><div class="param-desc"><span class="param-type"><a href="#Subprogram">array[Subprogram]</a></span>  </div>
-<div class="param">content_type (optional)</div><div class="param-desc"><span class="param-type"><a href="#ContentType">array[ContentType]</a></span>  </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Post">Post</a> </h3>
-  <div class="field-items">
-    <div class="param">id (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> A unique string </div>
-<div class="param">title (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> title of post </div>
-<div class="param">subheading (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> subheading for </div>
-<div class="param">date (optional)</div><div class="param-desc"><span class="param-type"><a href="#date">date</a></span> publication date format: date</div>
-<div class="param">content_type (optional)</div><div class="param-desc"><span class="param-type"><a href="#Post_content_type">Post_content_type</a></span>  </div>
-<div class="param">programs (optional)</div><div class="param-desc"><span class="param-type"><a href="#Program">array[Program]</a></span> all associated programs </div>
-<div class="param">subprograms (optional)</div><div class="param-desc"><span class="param-type"><a href="#Program">array[Program]</a></span> all associate subprograms </div>
-<div class="param">url (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> absolute path to post </div>
-<div class="param">story_excerpt (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> short excerpt for post </div>
-<div class="param">story_image (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> absolute path to post&#39;s cover image </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Post_content_type">Post_content_type</a> </h3>
-  <div class="field-items">
-    <div class="param">name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">api_name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Program">Program</a> </h3>
-  <div class="field-items">
-    <div class="param">id (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> Unique identifier </div>
-<div class="param">description (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> Description of program. </div>
-<div class="param">name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> Display name of product. </div>
-<div class="param">url (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> absolute path to program&#39;s home page </div>
-<div class="param">subprograms (optional)</div><div class="param-desc"><span class="param-type"><a href="#Program_subprograms">array[Program_subprograms]</a></span>  </div>
-<div class="param">logo (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span> Image URL for program&#39;s logo </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Program_subprograms">Program_subprograms</a> </h3>
-  <div class="field-items">
-    <div class="param">id (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">url (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-  </div>  <!-- field-items -->
-</div>
-<div class="model">
-  <h3 class="field-label"><a name="Subprogram">Subprogram</a> </h3>
-  <div class="field-items">
-    <div class="param">id (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">name (optional)</div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
-<div class="param">parent_programs (optional)</div><div class="param-desc"><span class="param-type"><a href="#Program_subprograms">array[Program_subprograms]</a></span>  </div>
-  </div>  <!-- field-items -->
-</div>
+**parameters**
 
-</html>
+| parameter                | description                                                                                     | data type         |
+|:------------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
+| id                       | id of post                                                                                      | integer           |
+| program_id               | id of program                                                                                   | integer           |
+| subprogram_id            | id of subprogram                                                                                | integer           |
+| program_slug             | slug of program                                                                                 | string            |
+| time_period              | convenience param for finding all events before or after current date (future, past)            | string            |
+| after                    | find posts after a given date (inclusive)                                                       | date (YYYY-MM-DD) |
+| before                   | find posts before a given date (inclusive)                                                      | date (YYYY-MM-DD) |
+
+**returns**
+
+```json
+{
+  "count": 4,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 13513,
+      "title": "Lower Ed",
+      "slug": "lower-ed",
+      "date": "2017-02-27",
+      "end_date": "2017-02-27",
+      "start_time": "18:30:00",
+      "end_time": "20:30:00",
+      "street_address": "140 W 30th Street",
+      "city": "New York",
+      "state": "NY",
+      "zipcode": "10001",
+      "rsvp_link": "http://...",
+      "story_image": "https://...",
+      "programs": [
+        {
+          "id": 59,
+          "name": "Education Policy",
+          "url": "/education-policy/",
+          "slug": "education-policy"
+        },
+        {
+          "id": 1616,
+          "name": "New America NYC",
+          "url": "/nyc/",
+          "slug": "nyc"
+        }
+      ],
+      "subprograms": [
+        {
+          "id": 7469,
+          "name": "Higher Education",
+          "url": "/education-policy/higher-education/",
+          "slug": "higher-education"
+        }
+      ],
+      "url": "/nyc/events/lower-ed/",
+      "story_excerpt": "...",
+      "content_type": {
+        "id": 2630,
+        "name": "Event",
+        "title": "Events",
+        "api_name": "event",
+        "url": "/nyc/events/",
+        "slug": "events"
+      },
+      "seo_title": ""
+    },
+    ...
+    ]
+  }
+```
+
+### /topic
+
+**function**
+
+returns all topics in its subtopic for a given program
+
+**parameters**
+
+| parameter                | description           | data type         |
+|:------------------------:|:---------------------:|:-----------------:|
+| program_id               | id of program         | integer           |
+
+**return**
+
+```json
+{
+  "count": 35,
+  "next": null,
+  "previous": "https://www.newamerica.org/api/topic/",
+  "results": [
+    {
+      "id": 20228,
+      "url": "/oti/topics/consumer-privacy/",
+      "title": "Consumer Privacy",
+      "slug": "consumer-privacy",
+      "subtopics": [
+        {
+          "id": 20229,
+          "url": "/oti/topics/consumer-privacy/broadband-privacy/",
+          "title": "Broadband Privacy",
+          "slug": "broadband-privacy",
+          "subtopics": [
+            ...
+          ],
+          "description": "...",
+          "program": 87,
+          "body": "<div></div>",
+          "depth": 1,
+          "featured_publications": [
+            {
+              "id": 18711,
+              "title": "Open Technology Institute Publishes Model State Legislation for Broadband Privacy",
+              "subheading": "",
+              "date": "2017-10-30",
+              "content_type": {
+                "id": 92,
+                "name": "Press Release",
+                "title": "Press Releases",
+                "api_name": "pressrelease",
+                "url": "/oti/press-releases/",
+                "slug": "press-releases"
+              },
+              "url": "/oti/press-releases/open-technology-institute-publishes-model-state-legislation-broadband-privacy/",
+              "story_excerpt": "New America’s Open Technology Institute publishes model legislation to aid states in improving privacy protections for broadband customers.",
+              "story_image": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_294506222.2e16d0ba.fill-675x250.jpg",
+              "topics": [
+                241,
+                240
+              ],
+              "seo_title": ""
+            },
+            ...
+          ]
+        }
+        ...
+      ],
+    }
+    ...
+  ]
+}
+```
+
+### /topic/:topicId
+
+**returns**
+
+```json
+{
+  "id": 20228,
+  "url": "/oti/topics/consumer-privacy/",
+  "title": "Consumer Privacy",
+  "slug": "consumer-privacy",
+  "description": "As technology evolves, consumer privacy protections must evolve as well.",
+  "body": "<div></div>",
+  "seo_title": "",
+  "depth": 0,
+  "program": {
+    "id": 87,
+    "name": "Open Technology Institute",
+    "url": "/oti/",
+    "title": "Open Technology Institute",
+    "slug": "oti",
+    "type": "Initiative"
+  },
+  "featured_publications": [
+    {
+      "id": 18711,
+      "title": "Open Technology Institute Publishes Model State Legislation for Broadband Privacy",
+      "subheading": "",
+      "date": "2017-10-30",
+      "content_type": {
+        "id": 92,
+        "name": "Press Release",
+        "title": "Press Releases",
+        "api_name": "pressrelease",
+        "url": "/oti/press-releases/",
+        "slug": "press-releases"
+      },
+      "url": "/oti/press-releases/open-technology-institute-publishes-model-state-legislation-broadband-privacy/",
+      "story_excerpt": "...",
+      "story_image": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_294506222.2e16d0ba.fill-675x250.jpg",
+      "topics": [
+        241,
+        240
+      ],
+      "subtopics": [
+        {
+          "id": 20229,
+          "url": "/oti/topics/consumer-privacy/broadband-privacy/",
+          "title": "Broadband Privacy",
+          "slug": "broadband-privacy",
+          "subtopics": [
+            ...
+          ],
+          "description": null,
+          "body": "<div></div>",
+          "program": {
+            "id": 87,
+            "name": "Open Technology Institute",
+            "url": "/oti/",
+            "title": "Open Technology Institute",
+            "slug": "oti",
+            "type": "Initiative"
+          },
+          "depth": 1,
+          "featured_publications": [
+            ...
+          ]
+        }
+      ],
+    },
+    ...
+  ]
+}
+```
+
+### /author
+
+### /fellow
+
+### /report
+
+### /report/:reportId
+
+### /weekly
+
+**function**
+
+returns list of all weekly editions
+
+**parameters**
+
+_none_
+
+**returns**
+
+```json
+{
+  "count": 153,
+  "next": "https://www.newamerica.org/api/weekly/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": 21929,
+      "slug": "edition-221",
+      "number": "Edition 221",
+      "url": "/weekly/edition-221/",
+      "title": "The Weaponization of Social Media Is Transforming Politics",
+      "story_image": "https://...",
+      "story_excerpt": "..."
+    },
+    ...
+  ]
+}
+```
+
+### /weekly/:weeklyId
+
+**function**
+
+returns detail for a weekly edition with all weekly articles
+
+**parameters**
+
+_none_
+
+**returns**
+
+```json
+{
+  "id": 21929,
+  "title": "The Weaponization of Social Media Is Transforming Politics",
+  "search_description": "",
+  "slug": "edition-221",
+  "first_published_at": "2018-10-11T10:47:20.209360-04:00",
+  "url": "/weekly/edition-221/",
+  "number": "Edition 221",
+  "articles": [
+    {
+      "id": 21933,
+      "title": "Two Conservative Groups Are Suing Austin Over Its Nondiscrimination Ordinance",
+      "date": "2018-10-11",
+      "authors": [
+        {
+          "id": 21940,
+          "first_name": "Matt",
+          "last_name": "Zdun",
+          "position": null,
+          "role": "External Author/Former Staff",
+          "short_bio": "<p><b>Matt Zdun</b> is a reporting fellow at <i>The Texas Tribune</i>.</p>",
+          "profile_image": null,
+          "url": "/our-people/matt-zdun/",
+          "leadership": false,
+          "full_name": "Matt Zdun",
+          "former": false,
+          "expertise": [
+
+          ],
+          "group": null
+        }
+      ],
+      "body": "<div></div>",
+      "story_image": "https://...",
+      "slug": "two-conservative-groups-are-suing-austin-over-its-nondiscrimination-ordinance",
+      "story_excerpt": "LGBTQ advocates say they're not worried.",
+      "story_image_lg": "https://...",
+      "story_image_sm": "https://...",
+      "url": "/weekly/edition-221/two-conservative-groups-are-suing-austin-over-its-nondiscrimination-ordinance/",
+      "post": "<div></div>"
+    },
+    ...
+  ]
+}
+```
