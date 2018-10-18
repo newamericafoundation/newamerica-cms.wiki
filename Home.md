@@ -11,6 +11,8 @@
 
 [Read the infrastructure docs]() | [Read how to deploy](https://github.com/newamericafoundation/newamerica-cms/wiki/Deployment)
 
+---
+
 ### Backend
 
 * Python
@@ -24,6 +26,8 @@
 * redis
 
 [Review the Django/Wagtail Models](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference) | [Review the API Specs](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | [Read the Petey F docs](https://github.com/newamericafoundation/newamerica-cms/wiki/Petey-F)
+
+---
 
 ### Frontend
 * React
