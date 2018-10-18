@@ -1,4 +1,4 @@
-> newamerica-cms is Django / Wagtail based CMS that relies heavily on React/Redux for dynamic front-end pages.
+> **newamerica-cms is Django / Wagtail based CMS that relies heavily on React/Redux for dynamic front-end pages.**
 
 ## Stack
 
