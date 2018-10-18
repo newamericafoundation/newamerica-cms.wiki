@@ -19,6 +19,7 @@
   - Weasyprint (for PDF generation)
   - python-docx (for Word doc parsing / importing)
   - Celery (for generating/importing in the background)
+  - createsend (integration with campaig monitor)
 * Django
 * Wagtail CMS
 * Django Rest Framework
