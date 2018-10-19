@@ -28,4 +28,4 @@ When you want to replace these pages, just tear down all those pieces and model 
 
 ### In Depth Shims
 
-[see here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/templates/in_depth/style-shim.html) fixes for incompatible stylings between 2016 site and 2018 site.
+[see here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/templates/in_depth/style-shim.html) fixes for incompatible stylings for data viz projects between 2016 site and 2018 site. This template is only imported on In Depth projects.
