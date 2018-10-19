@@ -62,9 +62,14 @@ There are a handful of additional `document.xml` elements that code for `<ul>`, 
 
 ## `report.utils` Reference
 
+Executed as a [celery task](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/tasks.py#L38-L42) when a report is [saved](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L172-L176).
+
 `python-docx` elements
+
 \> grouped into   `block.Block`
+
 \> grouped into `section.Section`
+
 \> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `doc_save.generate_docx_streamfields`
 
 ### `blocks.Block`
