@@ -37,7 +37,7 @@ Base for Program, Subprogram, and Project pages [see models that inherit from `A
 | location | boolean | is this a national network location? |
 | description | text | short description of program |
 | story_excerpt | text | meta tag description and what appears in card |
-| story_image | ForeignKey | link to a `CustomImage` |
+| story_image | ForeignKey | link to a [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 | hide_subscription_card | boolean | hide subscription card on program homepage |
 | subscription_card_text | text | custom text from subscription card |
 | featured_pages | ManyToManyField | any page to be featured on the program homepage |
@@ -52,11 +52,11 @@ The `Post` model is the base for all New America "content types" (blog, report e
 | subheading | text | |
 | date | date | date of publication / last updated |
 | body | streamfield | array of Wagtail [blocks](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L383) that render post content |
-| story_image | ForeignKey | cover image. link to a `CustomImage` |
+| story_image | ForeignKey | cover image. link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 | parent_programs | ManyToManyField | |
 | post_subprogram | ManyToManyField | |
-| post_author | ManyToManyField | link to `Person` model |
-| post_topic | ManyToManyField | link to `IssueOrTopic` model |
+| post_author | ManyToManyField | link to [`Person`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#person) model |
+| post_topic | ManyToManyField | link to [`IssueOrTopic`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#issueortopic) model |
 | data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
 | location | ManyToManyField | link to [`Location`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#location) |
 
@@ -163,7 +163,7 @@ Used when programs have a content type that does not fit neatly into article, po
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
 | other_content_type | ForeignKey | link to [`ProgramOtherPostsPage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#programotherpostspage) to access custom content type name: `other_post_instance.other_content_type.title` |
-| category | ForeignKey | link to category: `other_post_instance.category.title` |
+| category | ForeignKey | link to [`OtherPostCategory`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#otherpostcategory): `other_post_instance.category.title` |
 
 ## Podcast
 `podcast.models.Podcast`
@@ -178,7 +178,7 @@ Used when programs have a content type that does not fit neatly into article, po
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| publication_cover_image | ForeignKey | link to `CustomImage` |
+| publication_cover_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 | paper_url | streamfield | *(deprecated)* array of urls |
 | attachment | streamfield | |
 
@@ -256,7 +256,7 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
 | down_for_maintenance | boolean | if true, all pages return a ['Under Construction' template](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/templates/index.html#L76-L80) |
-| subscription_segments | ManyToManyField | link to `SubscriptionSegment` for use in `/subscribe` |
+| subscription_segments | ManyToManyField | link to [`SubscriptionSegment`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#subscriptionsegment) for use in `/subscribe` |
 | lead_1, lead_2, lead_3, lead_4 | ForeignKey | lead stories |
 | feature_1, feature_2, feature_3 | ForeignKey | featured stories that show up in Highlights card |
 | about_pages | streamfield | about pages to show up in top nav about menu |
@@ -278,10 +278,10 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 | expert | boolean | *(deprecated)* |
 | leadership | boolean | person is on leadership team |
 | sort_priority | ChoiceBlock | 1-4, priority to sort in all people lists |
-| profile_image | ForeignKey | link to `CustomImage` |
+| profile_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 | belongs_to_these_programs | ManyToManyField | program association. `PersonProgramRelationhip` also provides program-specific data `group` (`Current Fellows`, `Former Fellows`, `Advisors`, or `Contributing Staff`), `fellowship_position`, and `fellowship_year`|
 | belongs_to_these_subprograms | ManyToManyField | subprogram association. `PersonSubprogramRelationship` provides same additional adata as `PersonProgramRelationhip` |
-| expertise | ManyToManyField | link to `IssueOrTopic` |
+| expertise | ManyToManyField | link to [`IssueOrTopic`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#issueortopic) |
 | social_media | streamfield | twitter, facebook, linkedin links |
 
 ## OurPeoplePage
@@ -292,12 +292,12 @@ Aggregates all people
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
 | page_description | RichText | |
-| story_image | ForeignKey | link to `CustomImage` |
+| story_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 
 ## OtherPostCategory
 `other_content.models.OtherPostCategory`
 
-Optional parent to `OtherPost`. Allows users to organize their posts `/legislative-filings/fcc/filing-123/` 
+Optional parent to `OtherPost`. Allows users to organize their posts `/legislative-filings/fcc/filing-123/`
 
 ## Location
 `home.models.Location`
@@ -344,11 +344,11 @@ Allows users to add a redirects to external sites to featured posts on home page
 | description | RichText | |
 | subheading | text | |
 | story_excerpt | text | |
-| story_image | ForeignKey | link to `CustomImage` |
+| story_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 | about_image | ForeignKey | |
 | alternate_logo | ForeignKey | logo to use instead of New America logo at top of Conference template |
 | host_organization | text | |
-| live_stream | text | link to live stream url |
+| live_stream | text | live stream url |
 | rsvp_link | text | |
 | invitation_only | boolean | removes rsvp link from template |
 | publish_speakers | boolean | show speakers section in template |
@@ -382,7 +382,7 @@ Allows users to add a redirects to external sites to featured posts on home page
 | subheading | RichText | |
 | generate_title_panel | boolean | |
 | story_excerpt | text | |
-| story_image | ForeignKey | link to `CustomImage` |
+| story_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 
 ## InDepthProfile
 `in_depth.models.InDepthProfile`
