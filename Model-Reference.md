@@ -21,6 +21,8 @@ There are handful of models (**Base Models** below) that provide the backbone fo
 
 Alternatively, a `SimplePage` allows people to create an arbitrary page directly underneath the `HomePage` or `Program`/`Subprogram` (e.g. `Homepage > SimplePage` or `Program|Subprogram > SimplePage`). They are used exclusively for about pages.
 
+---
+
 # Base Models
 
 ## AbstractProgram
@@ -50,12 +52,13 @@ The `Post` model is the base for all New America "content types" (blog, report e
 | subheading | text | |
 | date | date | date of publication / last updated |
 | body | streamfield | array of Wagtail [blocks](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L383) that render post content |
-| story_image | ForeignKey | cover image link to a `CustomImage` |
+| story_image | ForeignKey | cover image. link to a `CustomImage` |
 | parent_programs | ManyToManyField | |
 | post_subprogram | ManyToManyField | |
 | post_author | ManyToManyField | link to `Person` model |
 | post_topic | ManyToManyField | link to `IssueOrTopic` model |
 | data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
+| location | ManyToManyField | link to `Location` |
 
 ## AbstractContentPage
 `programs.models.AbstractContentPage`
@@ -108,20 +111,76 @@ Arbitrary page that functions like a post but does not have a content type and d
 ## Article
 `article.models.Article`
 
+A post that promotes work an author published on an external site. Usually simply provides a short excerpt in the `body` field.
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| source | text | name of external publication (e.g. Vox) |
+| source_url | text | url to article |
+
 ## BlogPost
 `blog.models.BlogPost`
 
 ## Book
 `book.models.Book`
 
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| publication_cover_image | ForeignKey | photo of the cover of the book |
+
+## Event
+`event.models.Event`
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| related_conference | ForeignKey | link to `Conference` page. Conferences do not show up in any feed, so event posts are used to promote conferences |
+| end_date | date | |
+| start_time | datetime | |
+| end_time | datetime | |
+| host_organization | text | |
+| street_address | text | |
+| zipcode | text | |
+| rsvp_link | url | link to event signup page |
+| soundcloud_url | url | |
+
+## InDepthProject
+`in_depth.models.InDepthProject`
+
+*(deprecated)* In Depth Projects were  chapter-based posts that were immersive and interactive. They have been replaced by `Report`. They are comprised on `InDepthSection`s
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| about_the_project| RichText | |
+| buttons | streamfield | (`button_text`, `button_url`) show up on project cover image. quick links to highlighted section |
+| project_logo | ForeignKey | link to `CustomImage` |
+| project_logo_link | url | |
+
 ## OtherPost
 `other_content.models.OtherPost`
+
+Used when programs have a content type that does not fit neatly into article, podcasts, policy papers, etc. Can additionally be organized underneath `OtherPostCategory`.
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| other_content_type | ForeignKey | link to `ProgramOtherPostsPage` to access custom content type name: `other_post_instance.other_content_type.title` |
+| category | ForeignKey | link to category: `other_post_instance.category.title` |
 
 ## Podcast
 `podcast.models.Podcast`
 
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| soundcloud | streamfield | array of Wagtail embedblock |
+| itunes_url | url | |
+
 ## PolicyPaper
 `policy_paper.models.PolicyPaper`
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| publication_cover_image | ForeignKey | link to `CustomImage` |
+| paper_url | streamfield | *(deprecated)* array of urls |
+| attachment | streamfield | |
 
 ## PressRelease
 `press_release.models.PressRelease`
@@ -129,17 +188,32 @@ Arbitrary page that functions like a post but does not have a content type and d
 ## Quoted
 `quoted.Quoted`
 
+AKA In the News. Promotes when an author is quote in an external publication, does an interview, or has a TV spot.
+
 ## Report
 `report.models.Report`
 
+A chapter based post with a landing page and sections.
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| sections | streamfield | array of sections, each with a `title` and `body`  |
+| abstract | RichText | |
+| acknowledgements | RichText | |
+| featured_sections | streamfield | for landing page, featured section in report with `title`, `description`, and `url` |
+| endnotes | streamfield | list of endnotes (`number`, `note`) |
+| attachment | streamfield | |
+| dataviz_src | url | url to dataviz script |
+| source_word_doc | ForeignKey | source document for [Word Importing](https://github.com/newamericafoundation/newamerica-cms/wiki/Word-Doc-Import) |
+| report_pdf | ForeignKey | [generated PDF](https://github.com/newamericafoundation/newamerica-cms/wiki/PDF-Generation) |
+|
+| overwrite_sections_on_save | boolean | |
+| generate_pdf_on_publish | boolean | |
+| partner_logo | ForeignKey | partner logo for use in generated PDF |
+
+
 ## WeeklyArticle
 `weekly.models.WeeklyArticle`
-
-## InDepthProject
-`in_depth.models.InDepthProject`
-
-## Event
-`event.models.Event`
 
 ---
 
