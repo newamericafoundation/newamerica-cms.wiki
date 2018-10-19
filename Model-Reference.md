@@ -58,7 +58,7 @@ The `Post` model is the base for all New America "content types" (blog, report e
 | post_author | ManyToManyField | link to `Person` model |
 | post_topic | ManyToManyField | link to `IssueOrTopic` model |
 | data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
-| location | ManyToManyField | link to `Location` |
+| location | ManyToManyField | link to [`Location`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#location) |
 
 ## AbstractContentPage
 `programs.models.AbstractContentPage`
@@ -101,7 +101,7 @@ Arbitrary page that functions like a post but does not have a content type and d
 | body | streamfield | array of Wagtail [blocks](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L383) that render post content |
 | story_excerpt | text | appears in metatag and card description |
 | custom_interface | boolean | if true, page is rendered using react, otherwise uses Django template for a `Post`. [see the Bodies](https://github.com/newamericafoundation/newamerica-cms/wiki/The-Bodies#frontend) |
-| story_image | ForeignKey | link to `CustomImage` |
+| story_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 | data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
 
 ---
@@ -133,14 +133,14 @@ A post that promotes work an author published on an external site. Usually simpl
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| related_conference | ForeignKey | link to `Conference` page. Conferences do not show up in any feed, so event posts are used to promote conferences |
 | end_date | date | |
 | start_time | datetime | |
 | end_time | datetime | |
 | host_organization | text | |
 | street_address | text | |
 | zipcode | text | |
-| rsvp_link | url | link to event signup page |
+| related_conference | ForeignKey | link to [`Conference`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#conference) page. Conferences do not show up in any feed, so event posts are used to promote conferences |
+| rsvp_link | url | url of event signup page |
 | soundcloud_url | url | |
 
 ## InDepthProject
@@ -152,7 +152,7 @@ A post that promotes work an author published on an external site. Usually simpl
 |:-----:|:---------:|:-----------:|
 | about_the_project| RichText | |
 | buttons | streamfield | (`button_text`, `button_url`) show up on project cover image. quick links to highlighted section |
-| project_logo | ForeignKey | link to `CustomImage` |
+| project_logo | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#conference) |
 | project_logo_link | url | |
 
 ## OtherPost
@@ -162,7 +162,7 @@ Used when programs have a content type that does not fit neatly into article, po
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| other_content_type | ForeignKey | link to `ProgramOtherPostsPage` to access custom content type name: `other_post_instance.other_content_type.title` |
+| other_content_type | ForeignKey | link to [`ProgramOtherPostsPage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#programotherpostspage) to access custom content type name: `other_post_instance.other_content_type.title` |
 | category | ForeignKey | link to category: `other_post_instance.category.title` |
 
 ## Podcast
@@ -287,10 +287,54 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 ## OurPeoplePage
 `person.models.OurPeoplePage`
 
+Aggregates all people
+
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
 | page_description | RichText | |
 | story_image | ForeignKey | link to `CustomImage` |
+
+## OtherPostCategory
+`other_content.models.OtherPostCategory`
+
+Optional parent to `OtherPost`. Allows users to organize their posts `/legislative-filings/fcc/filing-123/` 
+
+## Location
+`home.models.Location`
+
+Allows authors to tag a post to the location the piece is about. So a piece talking about India would tag India. Intended to allow programs to eventually map their content.
+
+In Wagtail Admin, a [custom widget](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/wagtailadmin/widgets.py) takes user input and queries google location api, filling in geolocation and formatted address
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| location | text | user input |
+| formatted_address | text | read-only filled from gapi |
+| street_number | text | read-only filled from gapi |
+| street | text | read-only filled from gapi |
+| city | text | read-only filled from gapi |
+| state_or_province | text | read-only filled from gapi |
+| zipcode | text | read-only filled from gapi |
+| county | text | read-only filled from gapi |
+| country | text | read-only filled from gapi |
+| latitude | text | read-only filled from gapi |
+| longitude | text | read-only filled from gapi |
+
+## RedirectPage
+`home.models.RedirectPage`
+
+Allows users to add a redirects to external sites to featured posts on home page and program pages
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| story_excerpt | text | |
+| story_image | text | |
+| redirect_url | text | url of external site |
+
+## CustomImage
+`home.models.CustomImage`
+
+[Read wagtail docs](http://docs.wagtail.io/en/v2.2.2/advanced_topics/images/custom_image_model.html)
 
 ## Conference
 `conference.models.Conference`
@@ -356,43 +400,6 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 | image_field | text | unknown use |
 | body | streamfield | additional content for page |
 | subheading | text | |
-
-## Location
-`home.models.Location`
-
-Allows authors to tag a post to the location the piece is about. So a piece talking about India would tag India. Intended to allow programs to eventually map their content.
-
-In Wagtail Admin, a [custom widget](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/wagtailadmin/widgets.py) takes user input and queries google location api, filling in geolocation and formatted address
-
-| field | data type | description |
-|:-----:|:---------:|:-----------:|
-| location | text | user input |
-| formatted_address | text | read-only filled from gapi |
-| street_number | text | read-only filled from gapi |
-| street | text | read-only filled from gapi |
-| city | text | read-only filled from gapi |
-| state_or_province | text | read-only filled from gapi |
-| zipcode | text | read-only filled from gapi |
-| county | text | read-only filled from gapi |
-| country | text | read-only filled from gapi |
-| latitude | text | read-only filled from gapi |
-| longitude | text | read-only filled from gapi |
-
-## RedirectPage
-`home.models.RedirectPage`
-
-Allows users to add a redirects to external sites to featured posts on home page and program pages
-
-| field | data type | description |
-|:-----:|:---------:|:-----------:|
-| story_excerpt | text | |
-| story_image | text | |
-| redirect_url | text | url of external site |
-
-## CustomImage
-`home.models.CustomImage`
-
-[Read wagtail docs](http://docs.wagtail.io/en/v2.2.2/advanced_topics/images/custom_image_model.html)
 
 ---
 
