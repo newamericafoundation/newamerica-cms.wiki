@@ -25,7 +25,7 @@ When you want to replace these pages, just tear down all those pieces and model 
 ### Rendering previews for react-based pages
 (Reports, Programs, Weekly)
 
-Since `Fetch` pulls most recent data from API endpoint, sets draft data in [get_context](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L158-L162) and [places it in template](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/templates/report/report.html#L8-L10) as `window.initialState`. The React component checks for an `initialState` and queries the endpoint only if it doesn't exist. 
+Since `Fetch` pulls most recent data from API endpoint, sets draft data for a Report|Program|WeeklyEdition in [get_context](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L158-L162) and [places it in template](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/templates/report/report.html#L8-L10) as `window.initialState`. The React component checks for an `initialState` and queries the endpoint only if it doesn't exist. 
 
 
 ### Timeline
