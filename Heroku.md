@@ -1,10 +1,10 @@
 # Apps
-- LogDNA: error logging
-- Heroku Postgres: database with backups
+- LogDNA: error logging [here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/log_handlers.py)
+- Heroku Postgres: database with nightly backups
 - Heroku Redis: memory storage, used for sitewide data (top nav about pages, programs, and meta data) that is accessed often with [context_processors](https://github.com/newamericafoundation/newamerica-cms/blob/documentation/newamericadotorg/settings/context_processors.py)
 - Mailgun: email service for password reset
-- Heroku Schedule: runs `python manage.py publish_scheduled_pages` every 10 minutes
-- Elasticsearch: search indexing. needs a lot of love. reindex with './manage.py update_index'
+- Heroku Scheduler: runs `python manage.py publish_scheduled_pages` every 10 minutes
+- Elasticsearch: search indexing. needs a lot of love. reindex with `./manage.py update_index`
 - New Relic: app performance monitoring
 
 # Buildpacks
