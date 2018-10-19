@@ -221,17 +221,30 @@ A chapter based post with a landing page and sections.
 ## Program
 `programs.models.Program`
 
-Homepage for a program. In addition to `AbstracContentPage` and `AbstractSimplePage`, programs can add a `TopicHomePage` that aggregates all the program's topics.
+Homepage for a program. In addition to `AbstracContentPage` and `AbstractSimplePage`, programs can add a [`TopicHomePage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#topichomepage) that aggregates all the program's topics.
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| subscription_segments | ManyToManyField | link to `SubscriptionSegment` that are synced from campaignmonitor |
+| subscription_segments | ManyToManyField | link to [`SubscriptionSegment`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#subscriptionsegment) that are [synced from campaignmonitor](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py) ⚠️ Be sure to update `subscribe.campaignmonitor` before switching from campaign monitor as a service ⚠️ |
 
 ## Subprogram
 `programs.models.Subprogram`
 
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| template | ChoiceBlock | (`programs/program.html` or `simple_program.html`) set which template to use for a subprogram |
+| programs | ManyToManyField | parent programs |
+
+
 ## Project
 `programs.models.Project`
+
+Inherits from Subprogram. Projects are collections of work that are not necessarily organized or funded like a New America Subprogram.
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| redirect_page | ForeignKey | `/<program-slug>/<project-slug>/` can be used to [redirect to a particular page or post](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/views.py#L15). Used when a program wants to list a particular Report or InDepth in `/<program-slug>/project` |
+
 
 ---
 
