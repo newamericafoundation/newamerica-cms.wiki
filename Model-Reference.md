@@ -146,7 +146,7 @@ A post that promotes work an author published on an external site. Usually simpl
 ## InDepthProject
 `in_depth.models.InDepthProject`
 
-*(deprecated)* In Depth Projects were  chapter-based posts that were immersive and interactive. They have been replaced by `Report`. They are comprised on `InDepthSection`s
+*(deprecated)* In Depth Projects were  chapter-based posts that were immersive and interactive. They have been replaced by `Report`. They are comprised of `InDepthSection`s
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -200,13 +200,12 @@ A chapter based post with a landing page and sections.
 | sections | streamfield | array of sections, each with a `title` and `body`  |
 | abstract | RichText | |
 | acknowledgements | RichText | |
-| featured_sections | streamfield | for landing page, featured section in report with `title`, `description`, and `url` |
+| featured_sections | streamfield | for landing page, featured section in report with `label`, `description`, `type`, and `url` |
 | endnotes | streamfield | list of endnotes (`number`, `note`) |
 | attachment | streamfield | |
 | dataviz_src | url | url to dataviz script |
 | source_word_doc | ForeignKey | source document for [Word Importing](https://github.com/newamericafoundation/newamerica-cms/wiki/Word-Doc-Import) |
 | report_pdf | ForeignKey | [generated PDF](https://github.com/newamericafoundation/newamerica-cms/wiki/PDF-Generation) |
-|
 | overwrite_sections_on_save | boolean | |
 | generate_pdf_on_publish | boolean | |
 | partner_logo | ForeignKey | partner logo for use in generated PDF |
