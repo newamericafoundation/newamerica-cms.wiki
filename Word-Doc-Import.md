@@ -60,26 +60,26 @@ There are a handful of additional `document.xml` elements that code for `<ul>`, 
 | `<w:footnoteReference>` | citations | footnotes are separated into their own run. Get the id attribute from this element which is always the same as the citation number |
 | `<w:pPr>` | `<br/>` or `<p/>` | paragraph breaks are determined by the number of `<w:pPr>` tags inside a paragraph element. `<p/>` is used if there is more than one, `<br/>` if there is just one |
 
-# `report.utils` Reference
+## `report.utils` Reference
 
 `python-docx` elements
 \> grouped into   `block.Block`
 \> grouped into `section.Section`
 \> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `doc_save.generate_docx_streamfields`
 
-## `blocks.Block`
+### `blocks.Block`
 
 A grouping of `python-docx` elements that corresponds to a Wagtail block
 
-### `Block.compile_data()`
+#### `Block.compile_data()`
 
 takes `python-docs` elements, converts them to HTML and returns the data
 
-### `Block.type`
+#### `Block.type`
 
 block_type (Paragraph, Box, InlineImage, Heading, or Table)
 
-### `Block.data`
+#### `Block.data`
 
 Wagtail-compatible representation of block e.g. a paragraph block:
 
@@ -90,24 +90,24 @@ Wagtail-compatible representation of block e.g. a paragraph block:
 }
 ```
 
-## `section.Section`
+### `section.Section`
 
 groups section elements into `report.utils.block.Block`s
 
-### `Section.add_paragraph(<python-docx paragraph>)`
+#### `Section.add_paragraph(<python-docx paragraph>)`
 
-### `Section.compile_blocks()`
+#### `Section.compile_blocks()`
 
 takes `python-docx` elements and groups them into blocks and generates `Section.data`
 
-### `Section.data`
+#### `Section.data`
 
 Array of Wagtail-compatible representation of section blocks
 
-## `docx_save.generate_docx_streamfields`
+### `docx_save.generate_docx_streamfields`
 
 Takes `section.Section` representation and converts it to a Wagtail block.
 
-## `parsers`
+### `parsers`
 
 utilities for taking a `python-docx` element and converting it to HTML.
