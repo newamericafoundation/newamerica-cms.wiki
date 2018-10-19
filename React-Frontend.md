@@ -49,7 +49,9 @@ Add an HTML element `<div id="na-react__new-component" data-attribute-from-html-
 
 If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
 
-# Fetch Component
+# Components
+
+## Fetch
 `newamericadotorg/assets/react/components/Fetch`
 
 Query newamerica's API endpoint with ease.
@@ -61,7 +63,7 @@ import { Fetch } from '../components/API';
 const NAME = 'postTitles';
 const ID = 'post-titles';
 
-const PostGrid = ({ response, setQueryParam }) => (
+const PostGrid = ({ response, setQueryParam, fetchData }) => (
   <div>
     <button onClick={() => { setQueryParam('program_id', 55) }}>Change to program_id 55</button>
     {response.results.map((post, i) => (
@@ -86,10 +88,10 @@ export { APP, NAME, ID };
 
 | prop | function | data type |
 |:----:|:--------:|:---------:|
-| name (required) | api name for redux store | string |
+| name (required) | api name for this component's state in the redux store `newamericadotorg.react.store.getState().postTitles` | string |
 | endpoint (required) | [api endpoint](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | string |
 | component | receives all props from fetch + response object and [redux action functions](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L20-L73) | `React.Component`|
 | initialQuery | [api endpoint parameters](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | object |
 | baseUrl | default: `location.hostname`. set any baseUrl (e.g. for an external site) | string |
-| fetchOnMount | default: false, should component fetch when component mounts? | boolean |
+| fetchOnMount | default: false, should component fetch when component mounts? If set to false, you must explicitly call `fetchData` | boolean |
 | eager | default: false, should component fetch on any parameter change? |

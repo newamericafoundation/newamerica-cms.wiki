@@ -60,6 +60,8 @@ The `Post` model is the base for all New America "content types" (blog, report e
 | data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
 | location | ManyToManyField | link to [`Location`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#location) |
 
+Also see [blocks for Wagtail streamfields](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py)
+
 ## AbstractContentPage
 `programs.models.AbstractContentPage`
 
@@ -209,6 +211,8 @@ A chapter based post with a landing page and sections.
 | overwrite_sections_on_save | boolean | |
 | generate_pdf_on_publish | boolean | |
 | partner_logo | ForeignKey | partner logo for use in generated PDF |
+
+Also see [blocks for Wagtail streamfields](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/blocks.py)
 
 
 ## WeeklyArticle
