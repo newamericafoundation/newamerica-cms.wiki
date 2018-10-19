@@ -63,9 +63,9 @@ There are a handful of additional `document.xml` elements that code for `<ul>`, 
 # `report.utils` Reference
 
 `python-docx` elements
-\> grouped into   `report.util.block.Block`
-\> grouped into `report.utils.section.Section`
-\> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `report.utils.doc_save.generate_docx_streamfields`
+\> grouped into   `block.Block`
+\> grouped into `section.Section`
+\> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `doc_save.generate_docx_streamfields`
 
 ## `blocks.Block`
 
