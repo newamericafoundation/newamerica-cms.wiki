@@ -1,6 +1,8 @@
 # Overview
 
-[Django models map to tables](https://docs.djangoproject.com/en/2.1/topics/db/models/) in a postgres database. All models in na-cms inherit from [Wagtails Page model](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html). While the models provide the schema for the database, url paths and the website's information architecture are defined with Wagtail by setting [`parent_page_types`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.parent_page_types) and [`subpage_tapes`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.subpage_types) on a model. So, for instance, in `home.models.HomePage` the following code:
+[Django models map to tables](https://docs.djangoproject.com/en/2.1/topics/db/models/) in a postgres database. All models in na-cms inherit from [Wagtails Page model](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html).
+
+While the models provide the schema for the database, url paths and the website's information architecture are defined with Wagtail by setting [`parent_page_types`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.parent_page_types) and [`subpage_tapes`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.subpage_types) on a model. So, for instance, in `home.models.HomePage` the following code:
 
 ```python
   class HomePage(Page):
@@ -13,55 +15,91 @@
 
 lets Wagtail know that a `HomePage` can have a `Program` as a subpage and can be a child of nothing (since no `parent_page_types` were defined). This is reflected both in the admin interface navigation and the url routing (e.g wagtail creates a route for `newamerica.org/<program-slug>/`).
 
-There are handful of models (**Base Models** below) that provide the backbone for all of New America's data. The basic structure is `HomePage > Program [ > Subprogram ] > ContentPage > Post` where a `ContentPage` aggregates all Posts of a given type.
+## Structure
 
-Alternatively, a `SimplePage` allows people to create an arbitrary page directly underneath the HomePage or `Program`/`Subprogram` (`Homepage > SimplePage` or `Program|Subprogram > SimplePage`). They are used exclusively for about pages.
+There are handful of models (**Base Models** below) that provide the backbone for all of New America's data. The basic Wagtail structure is `HomePage > Program [ > Subprogram ] > ContentPage > Post` where a `ContentPage` aggregates all Posts of a given type.
+
+Alternatively, a `SimplePage` allows people to create an arbitrary page directly underneath the `HomePage` or `Program`/`Subprogram` (e.g. `Homepage > SimplePage` or `Program|Subprogram > SimplePage`). They are used exclusively for about pages.
 
 # Base Models
 
 ## AbstractProgram
 `programs.models.AbstractProgram`
 
+Base for Program, Subprogram, and Project pages [see models that inherit from `AbstractProgram`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#program-models)
+
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| name | string | *deprecated?* alternative name for program. the `title` field from Wagtail's `Page` model is usually sufficient |
+| name | string | *(deprecated)* alternative name for program. the `title` field from Wagtail's `Page` model is usually sufficient |
 | fellowship | boolean | is this a fellowship program? |
 | location | boolean | is this a national network location? |
 | description | text | short description of program |
 | story_excerpt | text | meta tag description and what appears in card |
-| story_image | ForeignKey | *deprecated* |
+| story_image | ForeignKey | link to a `CustomImage` |
 | hide_subscription_card | boolean | hide subscription card on program homepage |
 | subscription_card_text | text | custom text from subscription card |
 | featured_pages | ManyToManyField | any page to be featured on the program homepage |
 
-[see models that inherit from `AbstractProgram`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#program-models)
-
 ## Post
 `home.models.Post`
+
+The `Post` model is the base for all New America "content types" (blog, report etc.). [See models that inherit from `Post`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#post-models)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
 | subheading | text | |
 | date | date | date of publication / last updated |
-| body | streamfield | array of Wagtail blocks that render post content |
-| story_image | ForeignKey | cover image |
+| body | streamfield | array of Wagtail [blocks](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L383) that render post content |
+| story_image | ForeignKey | cover image link to a `CustomImage` |
 | parent_programs | ManyToManyField | |
 | post_subprogram | ManyToManyField | |
 | post_author | ManyToManyField | link to `Person` model |
 | post_topic | ManyToManyField | link to `IssueOrTopic` model |
-| data_project_external_script | text | *deprecated* for legacy dataviz project, s3 slug to data viz project |
-
-[see models that inherit from `Post`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#post-models)
-
+| data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
 
 ## AbstractContentPage
 `programs.models.AbstractContentPage`
 
+Aggregates content of a given type for a `Program`. Only uses fields inherited from `wagtail.core.models.Page`. This is a useful utility for when you want query all content pages like `Page.objects.type(AbstractContentPage)`. [See models that inherit from AbstractContentPage](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#content-page-models)
+
+Every model that inherits from `AbstracContentPage` defines a `content_type` property that returns the model that this page aggregates:
+
+```python
+class ProgramBlogPostsPage(Page):
+  ...
+
+  @property
+  def content_model(self):
+      return BlogPost
+```
+
+This allows you to query something like
+
+```python
+content_page = Page.objects.type(AbstractHomeContentPage).first().specific()
+one_post = content_page.content_model.objects.first()
+```
+
 ## AbstractHomeContentPage
 `home.models.AbstractHomeContentPage`
 
+Aggregates content of a given type for the entire site. Only uses fields inherited from `wagtail.core.models.Page`.
+[See models that inherit from `AbstractHomeContentPage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#home-content-page-models).
+
+Defines `content_model` property in same manner as `AbstractContentPage`.
+
 ## AbstractSimplePage
 `home.models.AbstractSimplePage`
+
+Arbitrary page that functions like a post but does not have a content type and does not show up in any feed. Used for About Pages. [See models that inherit from `AbstractSimplePage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#simple-page-models).
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| body | streamfield | array of Wagtail [blocks](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L383) that render post content |
+| story_excerpt | text | appears in metatag and card description |
+| custom_interface | boolean | if true, page is rendered using react, otherwise uses Django template for a `Post`. [see the Bodies](https://github.com/newamericafoundation/newamerica-cms/wiki/The-Bodies#frontend) |
+| story_image | ForeignKey | link to `CustomImage` |
+| data_project_external_script | text | *(deprecated)* for legacy dataviz projects, s3 slug to data viz project |
 
 ---
 
