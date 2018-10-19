@@ -60,16 +60,16 @@ There are a handful of additional `document.xml` elements that code for `<ul>`, 
 | `<w:footnoteReference>` | citations | footnotes are separated into their own run. Get the id attribute from this element which is always the same as the citation number |
 | `<w:pPr>` | `<br/>` or `<p/>` | paragraph breaks are determined by the number of `<w:pPr>` tags inside a paragraph element. `<p/>` is used if there is more than one, `<br/>` if there is just one |
 
-# Reference
+# `report.utils` Reference
 
 `python-docx` elements
 \> grouped into   `report.util.block.Block`
-\> grouped into `report.utils.section.Section` 
+\> grouped into `report.utils.section.Section`
 \> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `report.utils.doc_save.generate_docx_streamfields`
 
-## `report.utils.blocks.Block`
+## `blocks.Block`
 
-A grouping of `python-docx` elements that stores a
+A grouping of `python-docx` elements that corresponds to a Wagtail block
 
 ### `Block.compile_data()`
 
@@ -90,7 +90,7 @@ Wagtail-compatible representation of block e.g. a paragraph block:
 }
 ```
 
-## `report.utils.section.Section`
+## `section.Section`
 
 groups section elements into `report.utils.block.Block`s
 
@@ -104,10 +104,10 @@ takes `python-docx` elements and groups them into blocks and generates `Section.
 
 Array of Wagtail-compatible representation of section blocks
 
-## `report.utils.docx_save.generate_docx_streamfields`
+## `docx_save.generate_docx_streamfields`
 
-Takes `report.utils.section.Section` representation and converts it to a Wagtail block.
+Takes `section.Section` representation and converts it to a Wagtail block.
 
-## `report.utils.parsers`
+## `parsers`
 
 utilities for taking a `python-docx` element and converting it to HTML.
