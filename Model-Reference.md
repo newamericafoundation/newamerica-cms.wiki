@@ -243,7 +243,7 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| redirect_page | ForeignKey | `/<program-slug>/<project-slug>/` can be used to [redirect to a particular page or post](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/views.py#L15). Used when a program wants to list a particular Report or InDepth in `/<program-slug>/project` |
+| redirect_page | ForeignKey | `/<program-slug>/<project-slug>/` can be used to [redirect to a particular page or post](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/views.py#L15). Used when a program wants a particular Report or In Depth project to show up in `/<program-slug>/projects/` |
 
 
 ---
@@ -253,29 +253,146 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 ## HomePage
 `home.models.HomePage`
 
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| down_for_maintenance | boolean | if true, all pages return a ['Under Construction' template](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/templates/index.html#L76-L80) |
+| subscription_segments | ManyToManyField | link to `SubscriptionSegment` for use in `/subscribe` |
+| lead_1, lead_2, lead_3, lead_4 | ForeignKey | lead stories |
+| feature_1, feature_2, feature_3 | ForeignKey | featured stories that show up in Highlights card |
+| about_pages | streamfield | about pages to show up in top nav about menu |
+
 ## Person
 `person.models.Person`
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| first_name | text | |
+| last_name | text | |
+| position_at_new_america | text | |
+| role | ChoiceBlock | `Board Chair`, `Board Member`, `Fellow`, `Central Staff`, `Program Staff`, `External Author/Former Staff` |
+| former | boolean | |
+| feature_work_1, feature_work_2, feature_work_3 | ForeignKey | |
+| email | text | |
+| short_bio | RichText | |
+| long_bio | RichText | |
+| expert | boolean | *(deprecated)* |
+| leadership | boolean | person is on leadership team |
+| sort_priority | ChoiceBlock | 1-4, priority to sort in all people lists |
+| profile_image | ForeignKey | link to `CustomImage` |
+| belongs_to_these_programs | ManyToManyField | program association. `PersonProgramRelationhip` also provides program-specific data `group` (`Current Fellows`, `Former Fellows`, `Advisors`, or `Contributing Staff`), `fellowship_position`, and `fellowship_year`|
+| belongs_to_these_subprograms | ManyToManyField | subprogram association. `PersonSubprogramRelationship` provides same additional adata as `PersonProgramRelationhip` |
+| expertise | ManyToManyField | link to `IssueOrTopic` |
+| social_media | streamfield | twitter, facebook, linkedin links |
 
 ## OurPeoplePage
 `person.models.OurPeoplePage`
 
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| page_description | RichText | |
+| story_image | ForeignKey | link to `CustomImage` |
+
 ## Conference
 `conference.models.Conference`
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| description | RichText | |
+| subheading | text | |
+| story_excerpt | text | |
+| story_image | ForeignKey | link to `CustomImage` |
+| about_image | ForeignKey | |
+| alternate_logo | ForeignKey | logo to use instead of New America logo at top of Conference template |
+| host_organization | text | |
+| live_stream | text | link to live stream url |
+| rsvp_link | text | |
+| invitation_only | boolean | removes rsvp link from template |
+| publish_speakers | boolean | show speakers section in template |
+| publish_sessions | boolean | show sessions section in template |
+| date | date | |
+| street | text | |
+| city | text | |
+| state | text | |
+| zipcode | text | |
+| venue_details | text | |
+| partner_heading | text | customize sponsors & partners heading block |
+| hotel_location_name | text | |
+| hotel_street | text | |
+| hotel_city | text | |
+| hotel_state | text | |
+| hotel_zipcode | text | |
+| hotel_details | RichText | |
+| venue | streamfield | |
+| directions | streamfield | |
+| speakers | streamfield | |
+| partners | streamfield | funders and partners wagtail block |
+| sessions | streamfield | conference sessions |
 
 ## InDepthSection
 `in_depth.models.InDepthSection`
 
+*(deprecated)*
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| subheading | RichText | |
+| generate_title_panel | boolean | |
+| story_excerpt | text | |
+| story_image | ForeignKey | link to `CustomImage` |
+
 ## InDepthProfile
 `in_depth.models.InDepthProfile`
+
+*(deprecated)*
+
+Takes Driveshaft data from `data_project_external_script` and renders a single row as a table.
+
+Uses a url parameter `/?<value>` to query the column defined by `lookup_field` on the sheet defined by `datasheet_name`...
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| datasheet_name | text | name of sheet from Driveshaft data |
+| lookup_field | text | column to query on datasheet |
+| image_field | text | unknown use |
+| body | streamfield | additional content for page |
+| subheading | text | |
 
 ## Location
 `home.models.Location`
 
-## CustomImage
-`home.models.CustomImage`
+Allows authors to tag a post to the location the piece is about. So a piece talking about India would tag India. Intended to allow programs to eventually map their content.
+
+In Wagtail Admin, a [custom widget](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/wagtailadmin/widgets.py) takes user input and queries google location api, filling in geolocation and formatted address
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| location | text | user input |
+| formatted_address | text | read-only filled from gapi |
+| street_number | text | read-only filled from gapi |
+| street | text | read-only filled from gapi |
+| city | text | read-only filled from gapi |
+| state_or_province | text | read-only filled from gapi |
+| zipcode | text | read-only filled from gapi |
+| county | text | read-only filled from gapi |
+| country | text | read-only filled from gapi |
+| latitude | text | read-only filled from gapi |
+| longitude | text | read-only filled from gapi |
 
 ## RedirectPage
 `home.models.RedirectPage`
+
+Allows users to add a redirects to external sites to featured posts on home page and program pages
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| story_excerpt | text | |
+| story_image | text | |
+| redirect_url | text | url of external site |
+
+## CustomImage
+`home.models.CustomImage`
+
+[Read wagtail docs](http://docs.wagtail.io/en/v2.2.2/advanced_topics/images/custom_image_model.html)
 
 ---
 
@@ -317,6 +434,13 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 ## TopicHomePage
 `issue.models.TopicHomePage`
 
+*(deprecated)*
+
+## BoardAndLeadershipPeoplePage
+`person.models.BoardAndLeadershipPeoplePage`
+
+*(deprecated)*
+
 ---
 
 # Home Content Page Models
@@ -347,9 +471,6 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 
 ## AllReportsHomePage
 `report.models.AllReportsHomePage`
-
-## TopicHomePage
-`issue.models.IssueOrTopic`
 
 ## AllEventsHomePage
 `event.models.AllEventsHomePage`
