@@ -8,6 +8,10 @@ Occasionally a Subprogram will change a name or be promoted to a Program and wil
 
 We experimented with building block templates that use javascript by [serializing the block data](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L94-L132) into a json string that is set as an attribute on a div or as a parameter in a function. This made for unreliable/unpredictable JSON strings in HTML and ultimately made the blocks harder to maintain since modifying the block means you have to also modify the custom serializer.
 
+## Lots of deprecated code
+
+There are many places where code has not been removed where it is not being used. Particularly on pages that aggregate content.
+
 ---
 
 ## Frontend
@@ -17,3 +21,11 @@ We experimented with building block templates that use javascript by [serializin
 We wanted to quickly design sitewide about pages (`/our-story`, `/our-people`, `/our-funding`, `/press`, `/jobs`, `/fellowships`, `/share-our-space`). Ideally we would have modeled new data in wagtail for these pages and built them using a standard templating system. However, since we didn't want to make any definitive decisions about the data model, I opted to hack an existing block (the [PanelBlock](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L397-L405) that was flexible enough to make different data structure with an [API serializer](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/api/home/serializers.py#L29-L66) and an equally incomprehensible set of [React components](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/assets/react/home-panels). Apologies in advanced. You can turn off the React rendering by unchecking [`custom_interface`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#abstractsimplepage)
 
 When you want to replace these pages, just tear down all those pieces and model about pages properly.
+
+### Timeline
+
+[see here](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/assets/modules/timeline). Lots of styling issues and reliability issues.
+
+### In Depth Shims
+
+[see here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/templates/in_depth/style-shim.html) fixes for incompatible stylings between 2016 site and 2018 site.
