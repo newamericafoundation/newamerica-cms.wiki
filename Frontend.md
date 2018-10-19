@@ -64,7 +64,7 @@ newamericadotorg.actions.addScrollEvent({
   onEnter: (el, direction) => {}, // fires whenever triggerPoint enters element.
   onLeave: (el, direction) => {}, // fires whenever triggerPoint leaves element.
   onTick: (el, direction, percent_progress) => {}, // fires on each scroll when triggerPoint is inside element
-  triggerPoint: 'top', // browser point that will trigger event: top, bottom, or middle
+  triggerPoint: 'top', // default: 'top', browser point that will trigger event: top, bottom, or middle
   offset: -500, // triggerPoint offset in pixels
 });
 ```
@@ -96,4 +96,4 @@ newamericadotorg.actions.addObserver({
 
 ### Removing jQuery
 
-With the exception of In Depth Projects, jQuery is not loaded as a dependency. Instead, all event listeners are defined in [`/newamericadotorg/assets/lib/add-event-listeners.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/add-event-listeners.js) and [`/newamericadotorg/assets/lib/add-observers.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/add-observers.js)
+With the exception of In Depth Projects, jQuery is not loaded as a dependency. Instead, all event listeners are defined in [`/newamericadotorg/assets/lib/add-event-listeners.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/add-event-listeners.js) (which generally only modify to redux store's state) and [`/newamericadotorg/assets/lib/add-observers.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/add-observers.js) (which generally alter how the site is rendered based on the store's state by altering css classes or element style)
