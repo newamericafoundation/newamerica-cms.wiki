@@ -221,6 +221,12 @@ A chapter based post with a landing page and sections.
 ## Program
 `programs.models.Program`
 
+Homepage for a program. In addition to `AbstracContentPage` and `AbstractSimplePage`, programs can add a `TopicHomePage` that aggregates all the program's topics.
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| subscription_segments | ManyToManyField | link to `SubscriptionSegment` that are synced from campaignmonitor |
+
 ## Subprogram
 `programs.models.Subprogram`
 
@@ -295,6 +301,9 @@ A chapter based post with a landing page and sections.
 ## ProgramPeoplePage
 `person.models.ProgramPeoplePage`
 
+## TopicHomePage
+`issue.models.TopicHomePage`
+
 ---
 
 # Home Content Page Models
@@ -359,3 +368,6 @@ A chapter based post with a landing page and sections.
 
 ## SubscribePage
 `home.models.SubscribePage`
+
+## SubscriptionSegment
+`subscribe.models.SubscriptionSegment`
