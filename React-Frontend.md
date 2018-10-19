@@ -65,7 +65,7 @@ const ID = 'post-titles';
 
 const PostGrid = ({ response, setQueryParam, fetchData }) => (
   <div>
-    <button onClick={() => { setQueryParam('program_id', 55) }}>Change to program_id 55</button>
+    <button onClick={() => { setQueryParam('program_id', 55, true /* fetch data now */) }}>Change to program_id 55</button>
     {response.results.map((post, i) => (
       <h1 key={`post-${i}`} onClick={()}>{post.title}</h1>
     ))}

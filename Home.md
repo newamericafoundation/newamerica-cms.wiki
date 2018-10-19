@@ -30,6 +30,8 @@
 
 ### Resources
 * [Django docs](https://docs.djangoproject.com/en/2.1/intro/tutorial03/) provide a good overview
+* [Django rest framework](https://www.django-rest-framework.org/tutorial/quickstart/)
+* [The Django Book](https://djangobook.com/)
 * [Wagtail](http://docs.wagtail.io/en/v2.0/topics/writing_templates.html)
 
 ---
