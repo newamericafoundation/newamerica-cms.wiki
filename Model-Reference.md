@@ -405,6 +405,8 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 
 # Content Page Models
 
+Pages that aggregate posts of a given content type for a program.
+
 ## ProgramArticlesPage
 `article.models.ProgramArticlesPage`
 
@@ -452,6 +454,8 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 
 # Home Content Page Models
 
+Pages that aggregate posts of a given content type for the entire site.
+
 ## AllArticlesHomePage
 `article.models.AllArticlesHomePage`
 
@@ -498,17 +502,34 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 ## ProgramAboutHomePage
 `home.models.ProgramAboutHomePage`
 
+Each program gets on `ProgramAboutHomePage` that serves from `/<program-slug>/about/`. Any child `ProgramAboutPage` will show up in the about page's side menu
+
 ## ProgramAboutPage
 `home.models.ProgramAboutPage`
+
+Child pages to `ProgramAboutHomePage`
 
 ## IssueOrTopic
 `issue.models.IssueOrTopic`
 
+Research area or subject that program focuses on. An `IssueOrTopic` can be infinitely nested with any number of child `IssueOrTopic`s
+
 ## JobsPage
 `home.models.JobsPage`
+
+Home page for all job or fellowships `/jobs`
 
 ## SubscribePage
 `home.models.SubscribePage`
 
+Home page from subscribe `subscribe`
+
 ## SubscriptionSegment
 `subscribe.models.SubscriptionSegment`
+
+Subscription segments are never altered or created by a user. Data is synced from the [campaign monitor api](https://www.campaignmonitor.com/api/) with [`subscribe.campaign_monitor.update_segments`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L14). The title is given by the subscription segment's
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| SegmentID | text | title of subscription list in campaign monitor (e.g. The Week Ahead) |
+| ListID | text | campaign monitor list id (is for newamerica list in campaign monitor) |

@@ -1,8 +1,8 @@
 > **newamerica-cms is Django / Wagtail based CMS that relies heavily on React/Redux for dynamic front-end pages.**
 
-## Stack
+# Stack
 
-### Infrastructure
+## Infrastructure
 * Heroku
 * AWS
   - Route53
@@ -13,7 +13,7 @@
 
 ---
 
-### Backend
+## Backend
 
 * Python
   - Weasyprint (for PDF generation)
@@ -30,7 +30,7 @@
 
 ---
 
-### Frontend
+## Frontend
 * React
 * Redux
 * React-Router
