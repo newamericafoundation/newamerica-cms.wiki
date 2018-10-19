@@ -66,7 +66,7 @@ Executed as a [celery task](https://github.com/newamericafoundation/newamerica-c
 
 `python-docx` elements
 
-\> grouped into   `block.Block`
+\> grouped into `blocks.Block`
 
 \> grouped into `section.Section`
 
@@ -78,7 +78,7 @@ A grouping of `python-docx` elements that corresponds to a Wagtail block
 
 #### `Block.compile_data()`
 
-takes `python-docs` elements, converts them to HTML and returns the data
+takes `python-docx` elements, converts them to HTML and returns `Block.data`
 
 #### `Block.type`
 

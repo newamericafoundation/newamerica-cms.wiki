@@ -401,6 +401,11 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 | body | streamfield | additional content for page |
 | subheading | text | |
 
+## BoardAndLeadershipPeoplePage
+`person.models.BoardAndLeadershipPeoplePage`
+
+*(deprecated)*
+
 ---
 
 # Content Page Models
@@ -442,13 +447,6 @@ Pages that aggregate posts of a given content type for a program.
 
 ## TopicHomePage
 `issue.models.TopicHomePage`
-
-*(deprecated)*
-
-## BoardAndLeadershipPeoplePage
-`person.models.BoardAndLeadershipPeoplePage`
-
-*(deprecated)*
 
 ---
 
