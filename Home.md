@@ -19,7 +19,7 @@
   - Weasyprint (for PDF generation)
   - python-docx (for Word doc parsing / importing)
   - Celery (for generating/importing in the background)
-  - createsend (integration with campaig monitor)
+  - createsend (integration with campaign monitor)
 * Django
 * Wagtail CMS
 * Django Rest Framework
@@ -27,6 +27,10 @@
 * redis
 
 [Review the Django/Wagtail Models](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference) | [Review the API Specs](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | [Read the Petey F docs](https://github.com/newamericafoundation/newamerica-cms/wiki/Petey-F) | [See where the bodies are buried](https://github.com/newamericafoundation/newamerica-cms/wiki/The-Bodies#backend)
+
+### Resources
+* [Django docs](https://docs.djangoproject.com/en/2.1/intro/tutorial03/) provide a good overview
+* [Wagtail](http://docs.wagtail.io/en/v2.0/topics/writing_templates.html)
 
 ---
 

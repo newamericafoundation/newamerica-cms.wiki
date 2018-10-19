@@ -26,7 +26,13 @@ In general, any static frontend pages or components are rendered using standard 
 
 # Overview
 
-All javascript can be found in [`/newamericadotorg/assets/`](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/assets) with `newamericadotorg.js` as the entry file. A `newamericadotorg` object is exposed globally on the site.
+All javascript can be found in [`/newamericadotorg/assets/`](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/assets) with `newamericadotorg.js` as the entry file.
+
+sitewide [reducers](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/reducers.js) | [actions](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/actions.js) | [store](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/store.js)
+
+## newamericadotorg
+
+object exposed globally on the site.
 
 ### newamericadotorg.renderDataViz()
 
@@ -42,7 +48,28 @@ a [store.js](https://github.com/marcuswestin/store.js/#user-content-api) object.
 
 #### store
 
-a [redux store](https://redux.js.org/api/store)
+a [redux store](https://redux.js.org/api/store) containing the state of all site components:
+
+```javascript
+{
+  site: {
+    scroll: {
+      position: 0,
+      direction: 'FORWARD',
+      events: [], // registered events with newamericadotorg.actions.addScrollEvent()
+      isScrolling: false
+    },
+    searchIsOpen: false,
+    mobileMenuIsOpen: false,
+    baseUrl: location.hostname,
+    isLoading: false,
+    windowWidth: 800,
+    activeDropdown: HTMLElement
+  },
+
+  ...// additional component states.
+}
+```
 
 #### components
 
