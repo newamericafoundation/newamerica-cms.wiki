@@ -31,6 +31,7 @@
 ---
 
 ## Frontend
+* Django templates
 * React
 * Redux
 * React-Router
