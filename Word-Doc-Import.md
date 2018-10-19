@@ -62,23 +62,24 @@ There are a handful of additional `document.xml` elements that code for `<ul>`, 
 
 # Reference
 
-**Overview**
-
-`python-docx` elements > grouped into   `report.util.block.Block` > grouped into `report.utils.section.Section` > [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `report.utils.doc_save.generate_docx_streamfields`
+`python-docx` elements
+\> grouped into   `report.util.block.Block`
+\> grouped into `report.utils.section.Section` 
+\> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `report.utils.doc_save.generate_docx_streamfields`
 
 ## `report.utils.blocks.Block`
 
 A grouping of `python-docx` elements that stores a
 
-### Block.compile_data()
+### `Block.compile_data()`
 
 takes `python-docs` elements, converts them to HTML and returns the data
 
-### Block.type
+### `Block.type`
 
 block_type (Paragraph, Box, InlineImage, Heading, or Table)
 
-### Block.data
+### `Block.data`
 
 Wagtail-compatible representation of block e.g. a paragraph block:
 
@@ -93,13 +94,13 @@ Wagtail-compatible representation of block e.g. a paragraph block:
 
 groups section elements into `report.utils.block.Block`s
 
-### Section.add_paragraph(<python-docx paragraph>)
+### `Section.add_paragraph(<python-docx paragraph>)`
 
-### Section.compile_blocks()
+### `Section.compile_blocks()`
 
 takes `python-docx` elements and groups them into blocks and generates `Section.data`
 
-### Section.data
+### `Section.data`
 
 Array of Wagtail-compatible representation of section blocks
 
