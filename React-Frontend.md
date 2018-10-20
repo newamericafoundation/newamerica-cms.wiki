@@ -103,7 +103,7 @@ export { APP, NAME, ID };
 | initialQuery | [api endpoint parameters](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | object |
 | baseUrl | default: `location.hostname`. set any baseUrl (e.g. for an external site) | string |
 | fetchOnMount | default: false, should component fetch when component mounts? If set to false, you must explicitly call `fetchData` | boolean |
-| eager | default: false, should component fetch on any parameter change? setting both `eager` and `fetchOnMount` to true fetches new data whenever the `initialQuery` prop is changed |
+| eager | default: false, should component fetch on any parameter change? setting both `eager` and `fetchOnMount` to true fetches new data whenever the `initialQuery` prop is changed | boolean |
 
 ## Filters
 `/newamericadotorg/assets/react/components/Filters.js`
