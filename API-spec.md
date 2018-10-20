@@ -916,6 +916,8 @@ _none_
 }
 ```
 
+---
+
 ## `/jobs`
 
 ### function
@@ -960,6 +962,8 @@ returns list of jobs from jazz HR
   ]
 }
 ```
+
+---
 
 ## `/subscribe`
 
