@@ -915,3 +915,66 @@ _none_
   ]
 }
 ```
+
+## `/jobs`
+
+### function
+
+returns list of jobs from jazz HR
+
+### parameters
+
+*none*
+
+### returns
+
+```json
+{
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "job_1234",
+      "team_id": "",
+      "title": "Program Assistant-Blockchain Trust Accelerator",
+      "country_id": "United States",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20005",
+      "department": "Blockchain Trust Accelerator",
+      "description": "<p></p>",
+      "minimum_salary": "0",
+      "maximum_salary": "0",
+      "notes": "",
+      "original_open_date": "2018-10-03",
+      "type": "Full Time",
+      "status": "Open",
+      "send_to_job_boards": "Yes",
+      "hiring_lead": "user_1234",
+      "board_code": "LhG3hwyrD8",
+      "internal_code": "",
+      "questionnaire": "questionnaire_20120423175346_9MDY7L9QKWNNSTUP"
+    },
+    ...
+  ]
+}
+```
+
+## `/subscribe`
+
+### function
+
+`POST`s a subscriber to campaign_monitor's
+
+### parameters
+
+| parameter | description | data type |
+|:---------:|:-----------:|:---------:|
+| g-recaptcha-response | token from [google's reCaptcha](https://developers.google.com/recaptcha/docs/verify) | string |
+| subscriptions[] | name of subscriptions | array |
+| name | | string |
+| email | | string |
+| job_title | | string |
+| org | | string |
+| zipcode | | string |
