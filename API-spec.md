@@ -1,18 +1,20 @@
 [Source](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/api)
 
+Built with [Django Rest Framework](https://www.django-rest-framework.org/).
+
+#### Resources
+- [DRF Tutorial](https://codeburst.io/building-an-api-with-django-rest-framework-and-class-based-views-75b369b30396)
+
 ---
 ## `/program`
 
-**function**
-
+### function
 returns list of all programs
 
-**parameters**
-
+### parameters
 _none_
 
-**returns**
-
+### returns
 ```json
 {
   "count": 16,
@@ -46,17 +48,14 @@ _none_
 ---
 ## `/subprogram`
 
-**function**
-
+### function
 returns list of all subprograms
 
-**parameters**
-
+### parameters
 _none_
 
 
-**returns**
-
+### returns
 ```json
 {
   "count": 44,
@@ -79,16 +78,13 @@ _none_
 ---
 ## `/program/:programId`
 
-**function**
-
+### function
 returns details about program for use on program homepages
 
-**parameters**
-
+### parameters
 _none_
 
-**returns**
-
+### returns
 ```json
 {
   "id": 14,
@@ -185,16 +181,13 @@ _none_
 ---
 ## `/subprogram/:subprogramId`
 
-**function**
-
+### function
 return subprogram details
 
-**parameters**
-
+### parameters
 _none_
 
-**returns**
-
+### returns
 ```json
 {
   "id": 17581,
@@ -218,13 +211,13 @@ _none_
         "story_image": {
           "width": 925,
           "height": 430,
-          "url": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_763450642.2e16d0ba.fill-925x430.jpg"
+          "url": "https://..."
         },
         "story_excerpt": "We need to equip students of all disciplines with the skills to learn, analyze, and innovate in the world of digital technology.",
         "story_image_thumbnail": {
           "width": 32,
           "height": 15,
-          "url": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_763450642.2e16d0ba.fill-32x15.jpg"
+          "url": "https://..."
         }
       },
       ...
@@ -297,12 +290,10 @@ _none_
 ---
 ## `/post`
 
-**function**
-
+### function
 returns list of posts
 
-**parameters**
-
+### parameters
 | parameter                | description                                                                                     | data type         |
 |:------------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
 | id                       | id of post                                                                                      | integer           |
@@ -313,12 +304,12 @@ returns list of posts
 | after                    | find posts after a given date (inclusive)                                                       | date (YYYY-MM-DD) |
 | before                   | find posts before a given date (inclusive)                                                      | date (YYYY-MM-DD) |
 | content_type             | filter by content_type (report, blogpost, event, book, weeklyarticle, pressrelease, quoted )   | string            |
-| other_content_type_title | filter by a programs [custom content type](https://link_program-custom_content_type_model_docs) | string            |
-| category                 | filter by category of custom content type(https://link_to_program_category_model_docs)          | string            |
+| other_content_type_title | filter by a programs [custom content type](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#otherpost) | string            |
+| category                 | filter by category of custom content type(https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#otherpostcategory)          | string            |
 | topic_id                 | id for a topic                                                                                  | integer           |
+| page_size | limit number of results | integer |
 
-**returns**
-
+### returns
 ```json
 {
   "count": 2000,
@@ -389,12 +380,10 @@ returns list of posts
 ---
 ## `/event`
 
-**function**
-
+### function
 returns list of events
 
-**parameters**
-
+### parameters
 | parameter                | description                                                                                     | data type         |
 |:------------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
 | id                       | id of post                                                                                      | integer           |
@@ -405,8 +394,7 @@ returns list of events
 | after                    | find posts after a given date (inclusive)                                                       | date (YYYY-MM-DD) |
 | before                   | find posts before a given date (inclusive)                                                      | date (YYYY-MM-DD) |
 
-**returns**
-
+### returns
 ```json
 {
   "count": 4,
@@ -469,18 +457,15 @@ returns list of events
 ---
 ## `/topic`
 
-**function**
-
+### function
 returns all topics in its subtopic for a given program
 
-**parameters**
-
+### parameters
 | parameter                | description           | data type         |
 |:------------------------:|:---------------------:|:-----------------:|
 | program_id               | id of program         | integer           |
 
-**return**
-
+### return
 ```json
 {
   "count": 35,
@@ -521,7 +506,7 @@ returns all topics in its subtopic for a given program
               },
               "url": "/oti/press-releases/open-technology-institute-publishes-model-state-legislation-broadband-privacy/",
               "story_excerpt": "New America’s Open Technology Institute publishes model legislation to aid states in improving privacy protections for broadband customers.",
-              "story_image": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_294506222.2e16d0ba.fill-675x250.jpg",
+              "story_image": "https://...",
               "topics": [
                 241,
                 240
@@ -542,8 +527,7 @@ returns all topics in its subtopic for a given program
 ---
 ## `/topic/:topicId`
 
-**returns**
-
+### returns
 ```json
 {
   "id": 20228,
@@ -578,7 +562,7 @@ returns all topics in its subtopic for a given program
       },
       "url": "/oti/press-releases/open-technology-institute-publishes-model-state-legislation-broadband-privacy/",
       "story_excerpt": "...",
-      "story_image": "https://d1y8sb8igg2f8e.cloudfront.net/images/shutterstock_294506222.2e16d0ba.fill-675x250.jpg",
+      "story_image": "https://...",
       "topics": [
         241,
         240
@@ -617,12 +601,10 @@ returns all topics in its subtopic for a given program
 ---
 ## `/author`
 
-**function**
-
+### function
 return list of authors
 
-**parameter**
-
+### parameters
 
 | parameter               | description                                                                                     | data type         |
 |:-----------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
@@ -633,13 +615,12 @@ return list of authors
 | role             | slug of program                                                                                 | bool           |
 | leadership              | is author on leadership team                                        | string            |
 | topic_id                    | id of topic author is expert in                                               | integer |
-| former                  | results filter out former staff by default, mark true to return former staff only | date (YYYY-MM-DD) |
-| include_fellows | | |
+| former                  | results filter out former staff by default, mark true to return former staff only | bool |
+| include_fellows | include fellows in results | bool |
 
 
 
-**returns**
-
+### returns
 ```json
 
   "count": 169,
@@ -673,19 +654,59 @@ return list of authors
 ---
 ## `/fellow`
 
+### function
+
+returns exclusively fellows
+
+### parameters
+
+| parameter               | description                                                                                     | data type         |
+|:-----------------------:|:-----------------------------------------------------------------------------------------------:|:-----------------:|
+| id                      | id of post                                                                                      | integer           |
+| slug                    | id of post                                                                                      | integer           |
+| program_id               | id of program                                                                                   | integer           |
+| subprogram_id            | id of subprogram                                                                                | integer           |
+| role             | slug of program                                                                                 | bool           |
+| leadership              | is author on leadership team                                        | string            |
+| topic_id                    | id of topic author is expert in                                               | integer |
+| former                  | results filter out former staff by default, mark true to return former staff only | bool |
+
+### return
+```json
+"count": 218,
+"next": "https://www.newamerica.org/api/fellow/?page=2",
+"previous": null,
+"results": [
+  {
+    "id": 12149,
+    "first_name": "David",
+    "last_name": "Abraham",
+    "position": "Senior Fellow, Resource Security",
+    "role": "Fellow",
+    "short_bio": "<p><b>David Abraham</b> is a senior fellow in the Resource Security program at New America. </p>",
+    "profile_image": "https://...",
+    "url": "/our-people/david-abraham/",
+    "leadership": false,
+    "full_name": "David Abraham",
+    "former": false,
+    "expertise": [],
+    "group": null
+  },
+  ...
+ }
+]
+```
+
 ---
 ## `/report/:reportId`
 
-**function**
-
+### function
 gets detail for a single report
 
-**parameters**
-
+### parameters
 _none_
 
-**returns**
-
+### returns
 ```json
 {
   "id": 21157,
@@ -809,16 +830,13 @@ _none_
 ---
 ## `/weekly`
 
-**function**
-
+### function
 returns list of all weekly editions
 
-**parameters**
-
+### parameters
 _none_
 
-**returns**
-
+### returns
 ```json
 {
   "count": 153,
@@ -842,16 +860,13 @@ _none_
 ---
 ## `/weekly/:weeklyId`
 
-**function**
-
+### function
 returns detail for a weekly edition with all weekly articles
 
-**parameters**
-
+### parameters
 _none_
 
-**returns**
-
+### returns
 ```json
 {
   "id": 21929,
