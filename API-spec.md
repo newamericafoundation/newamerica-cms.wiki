@@ -965,7 +965,7 @@ returns list of jobs from jazz HR
 
 ### function
 
-`POST`s a subscriber to campaign_monitor's
+[`POST`s a subscriber](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L40-L71) to campaign_monitor's [createsend-python](https://github.com/campaignmonitor/createsend-python)
 
 ### parameters
 
@@ -978,3 +978,29 @@ returns list of jobs from jazz HR
 | job_title | | string |
 | org | | string |
 | zipcode | | string |
+
+### returns
+
+if captcha verification failed:
+
+```json
+{
+  "response": "UNVERIFIED"
+}
+```
+
+if verified but user data is invalid for campaign monitor:
+
+```json
+{
+  "response": "BAD_REQUEST"
+}
+```
+
+if successful:
+
+```json
+{
+  "response": "OK"
+}
+```
