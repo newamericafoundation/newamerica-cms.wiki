@@ -6,7 +6,7 @@ Occasionally a Subprogram will change a name or be promoted to a Program and wil
 
 ### JSON serialized blocks
 
-We experimented with building block templates that use javascript by [serializing the block data](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L94-L132) into a json string that is set as an attribute on a div or as a parameter in a function. This made for unreliable/unpredictable JSON strings in HTML and ultimately made the blocks harder to maintain since modifying the block means you have to also modify the custom serializer.
+We experimented with building block templates that use javascript by [serializing the block data](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L94-L132) into a json string that is set as an attribute on a div or as a parameter in a javascript function. This made for unreliable/unpredictable JSON strings in HTML and ultimately made the blocks harder to maintain since modifying the block means you have to also modify the custom serializer.
 
 ## Lots of deprecated code
 
@@ -25,7 +25,7 @@ When you want to replace these pages, just tear down all those pieces and model 
 ### Rendering previews for react-based pages
 (Reports, Programs, Weekly)
 
-Since `Fetch` pulls most recent data from API endpoint, sets draft data for a Report|Program|WeeklyEdition in [get_context](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L158-L162) and [places it in the template](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/templates/report/report.html#L8-L10) as `window.initialState`. The React component checks for an `initialState` and queries the endpoint only if it doesn't exist.
+Since `Fetch` pulls most recent data from API endpoint, an `initial_state` with draft data is set for a Report|Program|WeeklyEdition in [get_context](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L150-L154) and [added to the template](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/templates/report/report.html#L8-L10) as `window.initialState`. The React component checks for an `initialState` and queries the endpoint only if it doesn't exist.
 
 
 ### Timeline
