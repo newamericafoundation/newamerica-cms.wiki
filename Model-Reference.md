@@ -26,7 +26,7 @@ Alternatively, a `SimplePage` allows people to create an arbitrary page directly
 # Base Models
 
 ## AbstractProgram
-`programs.models.AbstractProgram`
+[`programs.models.AbstractProgram`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/models.py#L67-L131)
 
 Base for Program, Subprogram, and Project pages [see models that inherit from `AbstractProgram`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#program-models)
 
@@ -43,7 +43,7 @@ Base for Program, Subprogram, and Project pages [see models that inherit from `A
 | featured_pages | ManyToManyField | any page to be featured on the program homepage |
 
 ## Post
-`home.models.Post`
+[`home.models.Post`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L547-L653)
 
 The `Post` model is the base for all New America "content types" (blog, report etc.). [See models that inherit from `Post`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#post-models)
 
@@ -63,7 +63,7 @@ The `Post` model is the base for all New America "content types" (blog, report e
 Also see [blocks for Wagtail streamfields](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py)
 
 ## AbstractContentPage
-`programs.models.AbstractContentPage`
+[`programs.models.AbstractContentPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/models.py#L383-L395)
 
 Aggregates content of a given type for a `Program`. Only uses fields inherited from `wagtail.core.models.Page`. This is a useful utility for when you want query all content pages like `Page.objects.type(AbstractContentPage)`. [See models that inherit from AbstractContentPage](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#content-page-models)
 
@@ -86,7 +86,7 @@ one_post = content_page.content_model.objects.first()
 ```
 
 ## AbstractHomeContentPage
-`home.models.AbstractHomeContentPage`
+[`home.models.AbstractHomeContentPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L655-L661)
 
 Aggregates content of a given type for the entire site. Only uses fields inherited from `wagtail.core.models.Page`.
 [See models that inherit from `AbstractHomeContentPage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#home-content-page-models).
@@ -94,7 +94,7 @@ Aggregates content of a given type for the entire site. Only uses fields inherit
 Defines `content_model` property in same manner as `AbstractContentPage`.
 
 ## AbstractSimplePage
-`home.models.AbstractSimplePage`
+[`home.models.AbstractSimplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L262-L295)
 
 Arbitrary page that functions like a post but does not have a content type and does not show up in any feed. Used for About Pages. [See models that inherit from `AbstractSimplePage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#simple-page-models).
 
@@ -111,7 +111,7 @@ Arbitrary page that functions like a post but does not have a content type and d
 # Post Models
 
 ## Article
-`article.models.Article`
+[`article.models.Article`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/article/models.py#L12-L29)
 
 A post that promotes work an author published on an external site. Usually simply provides a short excerpt in the `body` field.
 
@@ -121,17 +121,17 @@ A post that promotes work an author published on an external site. Usually simpl
 | source_url | text | url to article |
 
 ## BlogPost
-`blog.models.BlogPost`
+[`blog.models.BlogPost`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/blog/models.py#L16-L33)
 
 ## Book
-`book.models.Book`
+[`book.models.Book`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/book/models.py#L12-L33)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
 | publication_cover_image | ForeignKey | photo of the cover of the book |
 
 ## Event
-`event.models.Event`
+[`event.models.Event`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/event/models.py#L20-L73)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -146,7 +146,7 @@ A post that promotes work an author published on an external site. Usually simpl
 | soundcloud_url | url | |
 
 ## InDepthProject
-`in_depth.models.InDepthProject`
+[`in_depth.models.InDepthProject`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/models.py#L95-L144)
 
 *(deprecated)* In Depth Projects were  chapter-based posts that were immersive and interactive. They have been replaced by `Report`. They are comprised of `InDepthSection`s
 
@@ -158,7 +158,7 @@ A post that promotes work an author published on an external site. Usually simpl
 | project_logo_link | url | |
 
 ## OtherPost
-`other_content.models.OtherPost`
+[`other_content.models.OtherPost`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/other_content/models.py#L16-L57)
 
 Used when programs have a content type that does not fit neatly into article, podcasts, policy papers, etc. Can additionally be organized underneath `OtherPostCategory`.
 
@@ -168,7 +168,7 @@ Used when programs have a content type that does not fit neatly into article, po
 | category | ForeignKey | link to [`OtherPostCategory`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#otherpostcategory): `other_post_instance.category.title` |
 
 ## Podcast
-`podcast.models.Podcast`
+[`podcast.models.Podcast`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/podcast/models.py#L15-L35)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -176,7 +176,7 @@ Used when programs have a content type that does not fit neatly into article, po
 | itunes_url | url | |
 
 ## PolicyPaper
-`policy_paper.models.PolicyPaper`
+[`policy_paper.models.PolicyPaper`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/policy_paper/models.py#L15-L53)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -185,15 +185,21 @@ Used when programs have a content type that does not fit neatly into article, po
 | attachment | streamfield | |
 
 ## PressRelease
-`press_release.models.PressRelease`
+[`press_release.models.PressRelease`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/press_release/models.py#L12-L29)
 
 ## Quoted
-`quoted.Quoted`
+[`quoted.Quoted`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/quoted/models.py#L12-L30)
 
 AKA In the News. Promotes when an author is quote in an external publication, does an interview, or has a TV spot.
 
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| source | text | name of external publication (e.g. Vox) |
+| source_url | text | url to external publication |
+
+
 ## Report
-`report.models.Report`
+[`report.models.Report`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L28-L174)
 
 A chapter based post with a landing page and sections.
 
@@ -216,14 +222,14 @@ Also see [blocks for Wagtail streamfields](https://github.com/newamericafoundati
 
 
 ## WeeklyArticle
-`weekly.models.WeeklyArticle`
+[`weekly.models.WeeklyArticle`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/weekly/models.py#L47-L65)
 
 ---
 
 # Program Models
 
 ## Program
-`programs.models.Program`
+[`programs.models.Program`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/models.py#L134-L227)
 
 Homepage for a program. In addition to `AbstracContentPage` and `AbstractSimplePage`, programs can add a [`TopicHomePage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#topichomepage) that aggregates all the program's topics.
 
@@ -232,7 +238,7 @@ Homepage for a program. In addition to `AbstracContentPage` and `AbstractSimpleP
 | subscription_segments | ManyToManyField | link to [`SubscriptionSegment`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#subscriptionsegment) that are [synced from campaignmonitor](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py) ⚠️ Be sure to update `subscribe.campaignmonitor` before switching from campaign monitor as a service ⚠️ |
 
 ## Subprogram
-`programs.models.Subprogram`
+[`programs.models.Subprogram`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/models.py#L239-L340)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -241,7 +247,7 @@ Homepage for a program. In addition to `AbstracContentPage` and `AbstractSimpleP
 
 
 ## Project
-`programs.models.Project`
+[`programs.models.Project`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/programs/models.py#L239-L340)
 
 Inherits from Subprogram. Projects are collections of work that are not necessarily organized or funded like a New America Subprogram.
 
@@ -255,7 +261,7 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 # Other Models
 
 ## HomePage
-`home.models.HomePage`
+[`home.models.HomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L89-L260)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -265,8 +271,13 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 | feature_1, feature_2, feature_3 | ForeignKey | featured stories that show up in Highlights card |
 | about_pages | streamfield | about pages to show up in top nav about menu |
 
+## WeeklyEdition
+[`weekly.models.WeeklyEdition`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/weekly/models.py#L33-L45)
+
+a grouping of weekly articles
+
 ## Person
-`person.models.Person`
+[`person.models.Person`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/person/models.py#L89-L281)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -289,7 +300,7 @@ Inherits from Subprogram. Projects are collections of work that are not necessar
 | social_media | streamfield | twitter, facebook, linkedin links |
 
 ## OurPeoplePage
-`person.models.OurPeoplePage`
+[`person.models.OurPeoplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/person/models.py#L284-L317)
 
 Aggregates all people
 
@@ -299,12 +310,12 @@ Aggregates all people
 | story_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 
 ## OtherPostCategory
-`other_content.models.OtherPostCategory`
+[`other_content.models.OtherPostCategory`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/other_content/models.py#L115-L122)
 
 Optional parent to `OtherPost`. Allows users to organize their posts `/legislative-filings/fcc/filing-123/`
 
 ## Location
-`home.models.Location`
+[`home.models.Location`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L511-L545)
 
 Allows authors to tag a post to the location the piece is about. So a piece talking about India would tag India. Intended to allow programs to eventually map their content.
 
@@ -325,7 +336,7 @@ In Wagtail Admin, a [custom widget](https://github.com/newamericafoundation/newa
 | longitude | text | read-only filled from gapi |
 
 ## RedirectPage
-`home.models.RedirectPage`
+[`home.models.RedirectPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L298-L326)
 
 Allows users to add a redirects to external sites to featured posts on home page and program pages
 
@@ -336,12 +347,12 @@ Allows users to add a redirects to external sites to featured posts on home page
 | redirect_url | text | url of external site |
 
 ## CustomImage
-`home.models.CustomImage`
+[`home.models.CustomImage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L42-L58)
 
 [Read wagtail docs](http://docs.wagtail.io/en/v2.2.2/advanced_topics/images/custom_image_model.html)
 
 ## Conference
-`conference.models.Conference`
+[`conference.models.Conference`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/conference/models.py)
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
@@ -377,7 +388,7 @@ Allows users to add a redirects to external sites to featured posts on home page
 | sessions | streamfield | conference sessions |
 
 ## InDepthSection
-`in_depth.models.InDepthSection`
+[`in_depth.models.InDepthSection`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/models.py#L24-L88)
 
 *(deprecated)*
 
@@ -389,7 +400,7 @@ Allows users to add a redirects to external sites to featured posts on home page
 | story_image | ForeignKey | link to [`CustomImage`](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference#customimage) |
 
 ## InDepthProfile
-`in_depth.models.InDepthProfile`
+[`in_depth.models.InDepthProfile`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/models.py#L184-L228)
 
 *(deprecated)*
 
@@ -406,7 +417,7 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 | subheading | text | |
 
 ## BoardAndLeadershipPeoplePage
-`person.models.BoardAndLeadershipPeoplePage`
+[`person.models.BoardAndLeadershipPeoplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/person/models.py#L372-L415)
 
 *(deprecated)*
 
@@ -417,40 +428,43 @@ Uses a url parameter `/?<value>` to query the column defined by `lookup_field` o
 Pages that aggregate posts of a given content type for a program.
 
 ## ProgramArticlesPage
-`article.models.ProgramArticlesPage`
+[`article.models.ProgramArticlesPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/article/models.py#L49-L64)
 
 ## ProgramBlogPostsPage
-`blog.models.ProgramBlogPostsPage`
+[`blog.models.ProgramBlogPostsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/blog/models.py#L53-L92)
 
 ## ProgramBooksPage
-`book.models.ProgramBooksPage`
+[`book.models.ProgramBooksPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/book/models.py#L52-L65)
 
 ## ProgramOtherPostsPage
-`other_content.models.ProgramOtherPostsPage`
+[`other_content.models.ProgramOtherPostsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/other_content/models.py#L72-L113)
 
 ## ProgramPodcastsPage
-`podcast.models.ProgramPodcastsPage`
+[`podcast.models.ProgramPodcastsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/podcast/models.py#L56-L71)
 
 ## ProgramPolicyPapersPage
-`policy_paper.models.ProgramPolicyPapersPage`
+[`policy_paper.models.ProgramPolicyPapersPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/policy_paper/models.py#L72-L86)
 
 ## ProgramPressReleasesPage
-`press_release.models.ProgramPressReleasesPage`
+[`press_release.models.ProgramPressReleasesPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/press_release/models.py#L49-L63)
 
 ## ProgramQuotedPage
-`quoted.models.ProgramQuotedPage`
+[`quoted.models.ProgramQuotedPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/quoted/models.py#L50-L64)
 
 ## ReportsHomepage
-`report.models.ReportHomepage`
+[`report.models.ReportHomepage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L194-L208)
 
 ## ProgramEventsPage
-`event.models.ProgramEventsPage`
+[`event.models.ProgramEventsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/event/models.py#L88-L97)
 
 ## ProgramPeoplePage
-`person.models.ProgramPeoplePage`
+[`person.models.ProgramPeoplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/person/models.py#L372-L415)
 
 ## TopicHomePage
-`issue.models.TopicHomePage`
+[`issue.models.TopicHomePage`]()
+
+## Weekly
+[`weekly.models.Weekly`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/weekly/models.py#L15-L30)
 
 ---
 
@@ -459,55 +473,55 @@ Pages that aggregate posts of a given content type for a program.
 Pages that aggregate posts of a given content type for the entire site.
 
 ## AllArticlesHomePage
-`article.models.AllArticlesHomePage`
+[`article.models.AllArticlesHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/article/models.py#L32-L46)
 
 ## AllBlogPostsHomePage
-`blog.models.AllBlogPostsHomePage`
+[`blog.models.AllBlogPostsHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/blog/models.py#L36-L50)
 
 ## AllBooksHomePage
-`book.models.AllBooksHomePage`
+[`book.models.AllBooksHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/book/models.py#L36-L49)
 
 ## AllOtherPostsHomePage
-`other_content.models.AllOtherPostsHomePage`
+[`other_content.models.AllOtherPostsHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/other_content/models.py#L59-L70)
 
 ## AllPodcastsHomePage
-`podcast.models.AllPodcastsHomePage`
+[`podcast.models.AllPodcastsHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/podcast/models.py#L38-L53)
 
 ## AllPolicyPapersHomePage
-`policy_paper.models.AllPolicyPapersHomePage`
+[`policy_paper.models.AllPolicyPapersHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/policy_paper/models.py#L55-L69)
 
 ## AllPressReleasesHomePage
-`press_release.models.AllPressReleasesHomePage`
+[`press_release.models.AllPressReleasesHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/press_release/models.py#L32-L46)
 
 ## AllQuotedHomePage
-`quoted.models.AllQuotedHomePage`
+[`quoted.models.AllQuotedHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/quoted/models.py#L33-L47)
 
 ## AllReportsHomePage
-`report.models.AllReportsHomePage`
+[`report.models.AllReportsHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L177-L191)
 
 ## AllEventsHomePage
-`event.models.AllEventsHomePage`
+[`event.models.AllEventsHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/event/models.py#L76-L85)
 
 ## AllInDepthHomePage
-`in_depth.models.AllInDepthHomePage`
+[`in_depth.models.AllInDepthHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/models.py#L147-L182)
 
 ---
 
 # Simple Page Models
 
 ## OrgSimplePage
-`home.models.OrgSimplePage`
+[`home.models.OrgSimplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L329-L356)
 
 ## ProgramSimplePage
-`home.models.ProgramSimplePage`
+[`home.models.ProgramSimplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L360-L374)
 
 ## ProgramAboutHomePage
-`home.models.ProgramAboutHomePage`
+[`home.models.ProgramAboutHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L376-L394)
 
 Each program gets on `ProgramAboutHomePage` that serves from `/<program-slug>/about/`. Any child `ProgramAboutPage` will show up in the about page's side menu
 
 ## ProgramAboutPage
-`home.models.ProgramAboutPage`
+[`home.models.ProgramAboutPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L396-L411)
 
 Child pages to `ProgramAboutHomePage`
 
@@ -517,19 +531,19 @@ Child pages to `ProgramAboutHomePage`
 Research area or subject that program focuses on. An `IssueOrTopic` can be infinitely nested with any number of child `IssueOrTopic`s
 
 ## JobsPage
-`home.models.JobsPage`
+[`home.models.JobsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L413-L419)
 
 Home page for all job or fellowships `/jobs`
 
 ## SubscribePage
-`home.models.SubscribePage`
+[`home.models.SubscribePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L422-L452)
 
-Home page from subscribe `subscribe`
+Grouping fo Subscription segments. Has no template.
 
 ## SubscriptionSegment
-`subscribe.models.SubscriptionSegment`
+[`subscribe.models.SubscriptionSegment`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/models.py#L13-L25)
 
-Subscription segments are never altered or created by a user. Data is synced from the [campaign monitor api](https://www.campaignmonitor.com/api/) with [`subscribe.campaign_monitor.update_segments`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L14). The title is given by the subscription segment's
+Has no template. Subscription segments are never altered or created by a user. Data is synced from the [campaign monitor api](https://www.campaignmonitor.com/api/) with [`subscribe.campaign_monitor.update_segments`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L14). The title is given by the subscription segment's
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
