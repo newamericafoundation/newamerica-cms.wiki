@@ -52,10 +52,15 @@ Add an HTML element to a Django template somewhere and **you're done!**
 
 > If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
 
-> If you need to use Redux for components, export a constant `REDUCERS`.
+> If you need to use Redux for your component, export a constant `REDUCERS`.
 
 ```javascript
-export default { APP, ID, NAME, REDUCER };
+const REDUCERS = {
+  state1: (state={}, action) => { ... },
+  state2: (state={}, action) => { ... }
+}
+
+export default { APP, ID, NAME, REDUCERS };
 ```
 
 # Utility Components
@@ -201,6 +206,6 @@ const APP = () => (
 |:----:|:--------:|:---------:|
 | response (required) | `Fetch` response object | object |
 | onNextPage (required) | function that *must* return a [fetch action function](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L55-L65) that will be called | function |
-| infiniteOnMount | default: false, if false, a Load More button will appear that will kick of infinite loading once clicked | bool |
+| infiniteOnMount | default: false, if false, a Load More button will appear that will kick off infinite loading once clicked | bool |
 | promptToLoadMore | show Load More button after each fetch | bool |
 | bottomOffset | offset for onNextPage to be triggered | number |
