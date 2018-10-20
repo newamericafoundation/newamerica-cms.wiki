@@ -187,7 +187,7 @@ import { Filter } from '../components/Filters';
 import { RadioButton } from '../components/Inputs';
 
 class LocationFilter extends Filter {
-  handleChange = () => {
+  handleChange = (event) => {
     const { location, history } = this.props;
     const params = new URLSearchParams(location.search.replace('?', ''));
 
@@ -204,13 +204,18 @@ class LocationFilter extends Filter {
     const { locations, response } = this.props;
     return (
       <form>
-        <RadioButton label='All' value={null} checked={!response.params.query.location} />
+        <RadioButton
+          label='All'
+          value={null}
+          checked={!response.params.query.location}
+          onChange={this.handleChange} />
         {location.map((loc) => (
           <RadioButton
             key={loc.value}
             label={loc.title}
             value={loc.value}
             checked={response.params.query.location===loc.value}
+            onChange={this.handleChange}
           />
         ))}
       </form>
