@@ -52,7 +52,7 @@ Add an HTML element to a Django template somewhere and **you're done!**
 
 > If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
 
-> if you defined `const MULTI = true;`, reactRenderer will select for the elements class and **not** its id
+> if you defined `const MULTI = true;`, `reactRenderer` will select for the elements class and **not** its id
 
 > If you need to use Redux for your component, export a constant `REDUCERS`.
 
