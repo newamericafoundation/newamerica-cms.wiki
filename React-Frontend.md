@@ -49,10 +49,15 @@ Add an HTML element `<div id="na-react__new-component" data-attribute-from-html-
 
 If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
 
-# Components
+If you need to use Redux for components, export a constant `REDUCERS`.
+```javascript
+export default { APP, ID, NAME, REDUCER };
+```
+
+# Utility Components
 
 ## Fetch
-`newamericadotorg/assets/react/components/Fetch`
+`newamericadotorg/assets/react/api/`
 
 Query newamerica's API endpoint with ease.
 
@@ -90,8 +95,109 @@ export { APP, NAME, ID };
 |:----:|:--------:|:---------:|
 | name (required) | api name for this component's state in the redux store `newamericadotorg.react.store.getState().postTitles` | string |
 | endpoint (required) | [api endpoint](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | string |
-| component | receives all props from fetch + response object and [redux action functions](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L20-L73) | `React.Component`|
+| component | receives all props from fetch (including those you defined) + response data and [redux action functions](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L20-L73) | `React.Component`|
 | initialQuery | [api endpoint parameters](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | object |
 | baseUrl | default: `location.hostname`. set any baseUrl (e.g. for an external site) | string |
 | fetchOnMount | default: false, should component fetch when component mounts? If set to false, you must explicitly call `fetchData` | boolean |
 | eager | default: false, should component fetch on any parameter change? |
+
+## Filters
+`/newamericadotorg/assets/react/components/Filters.js`
+
+Filters are components modify the URLSearchParams. They are used in conjunction with ReactRouter to create dynamic pages that change based on the URL. Must be child of `FilterGroup` that receives a [`history`](https://reacttraining.com/react-router/web/api/Router/history-object) and [`location`](https://reacttraining.com/react-router/web/api/Route/location-object) object from ReactRouter.
+
+```javascript
+import React from 'react';
+import { Route, Router } from 'react-router-dom';
+import { FilterGroup, CategoryFilter } from '../components/Filters';
+
+
+class Filters extends React.Component {
+
+  constructor(props){
+    super(props);
+
+    const params = new URLSearchParams(location.search.replace('?', ''));
+
+    this.state = {
+      category: params.get('category')
+    }
+  }
+
+  componentDidUpdate(prevProps){
+    if(prevProps.location.search !== this.props.location.search){
+      // do something with new search props like fetching new data or:
+      const params = new URLSearchParams(location.search.replace('?', ''));
+      this.setState({ category: params.get('category') });
+    }
+  }
+
+  render(){
+    const { category } = this.state;
+
+    return (
+      <div>
+        <FilterGroup
+          history={history}
+          location={location}>
+          <CategoryFilter
+            categories={['social media', 'artificial intelligence', 'machine learning' ]}
+          />
+        </FilterGroup>
+        <Fetch name={'post-results'}
+          endpoint='post'
+          eager={true}
+          fetchOnMount={true}
+          // setting eager AND fetchOnMount to true fetches new data on initialQuery change
+          initialQuery={{
+            category
+          }}/>
+      </div>
+    );
+  }
+}
+
+const APP = () => (
+  <Router>
+    <Route path='/category/' component={Filters} />
+  </Router>
+);
+
+```
+
+## InfiniteLoadMore
+`newamericadotorg/assets/react/components/InfiniteLoadMore`
+
+Used as a child of `Fetch`, allows you to define a fetch event when scrollPosition is at end of element.
+
+```javascript
+import InfiniteLoadMore from '../components/InfiniteLoadMore'
+
+const InfinitePosts = ({ response, fetchAndAppend, setQueryParam }) => (
+  <InfiniteLoadMore
+    response={response}
+    infiniteOnMount={true}
+    onNextPage={() => {
+      if(!response.hasNext) return false;
+      setQueryParam(page, response.page+1);
+      return fetchAndAppend;
+    }}
+    bottomOffset={-document.innerHeight/2}>
+    {response.results.map((p) => (
+      <h1 key={p.id}>{p.title}</h1>
+    ))}
+  </InfiniteLoadMore>
+);
+
+const APP = () => (
+  <Fetch endpoint='post' component={InfinitePosts} />
+)
+```
+
+| prop | function | data type |
+|:----:|:--------:|:---------:|
+| response (required) | `Fetch` response object | object |
+| onNextPage (required) | function that *must* return a [fetch action function](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L55-L65) that will be called | function |
+| infiniteOnMount | default: false, if false, a Load More button will appear that will kick of infinite loading once clicked | bool |
+| promptToLoadMore | show Load More button after each fetch | bool |
+| bottomOffset | offset for onNextPage to be triggered | number |
