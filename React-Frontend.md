@@ -192,7 +192,7 @@ class LocationFilter extends Filter {
     const params = new URLSearchParams(location.search.replace('?', ''));
 
     if(event.target.value){
-      params.set('location');
+      params.set('location', event.target.value);
     } else {
       params.delete('location');
     }
