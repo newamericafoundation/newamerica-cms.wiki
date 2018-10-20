@@ -23,7 +23,7 @@ import React from 'react'
 
 const NAME = 'newComponentAPIName';
 const ID = 'new-component-id'; // <div id="na-react__new-component" data-attribute-from-html-element="New Component!"></div>
-// const MULTI = true; // optional : allows rendering of multiple components <div class="na-react__component-id"></div>
+// const MULTI = true; // optional : allows rendering of multiple components.
 
 const APP = ({ attributeFromHtmlElement }) => (
   <div>{attributeFromHTMLElement}</div>
@@ -43,7 +43,7 @@ import newComponent from 'new-component/index';
 reactRenderer.add(newComponent);
 ```
 
-This effectively installs/registers the component. When the `newamericadotorg.js` loads, it checks for any elements with class `na-react__new-component-id` and calls `ReactDOM.render(newComponent.APP, element)`.
+This effectively installs/registers the component. When the `newamericadotorg.js` loads, it checks for any elements with id `na-react__new-component-id` and calls `ReactDOM.render(newComponent.APP, element)`.
 
 Add an HTML element to a Django template somewhere and **you're done!**
 ```html
@@ -51,6 +51,8 @@ Add an HTML element to a Django template somewhere and **you're done!**
 ```
 
 > If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
+
+> if you defined `const MULTI = true;`, reactRenderer will select for the elements class and **not** its id
 
 > If you need to use Redux for your component, export a constant `REDUCERS`.
 
