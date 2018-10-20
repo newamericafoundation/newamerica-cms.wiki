@@ -115,15 +115,26 @@ export { APP, NAME, ID };
 ## Filters
 `/newamericadotorg/assets/react/components/Filters.js`
 
-Filters are components that modify the URLSearchParams. They are used in conjunction with ReactRouter to create dynamic pages that change based on the URL. Must be child of `FilterGroup` that receives a [`history`](https://reacttraining.com/react-router/web/api/Router/history-object) and [`location`](https://reacttraining.com/react-router/web/api/Route/location-object) object from ReactRouter.
+Filters are components that modify the URLSearchParams. They are used in conjunction with ReactRouter and `Fetch` to create dynamic pages that change based on the URL. Must be child of `FilterGroup` that receives a [`history`](https://reacttraining.com/react-router/web/api/Router/history-object) and [`location`](https://reacttraining.com/react-router/web/api/Route/location-object) object from ReactRouter and a `response` object from `Fetch`.
 
 ```javascript
 import React from 'react';
 import { Route, Router } from 'react-router-dom';
+import { Fetch } from '../components/API';
 import { FilterGroup, CategoryFilter } from '../components/Filters';
 
+const Filters = ({ response, history, location }) => (
+  <FilterGroup
+    response={response}
+    history={history}
+    location={location}>
+    <CategoryFilter
+      categories={['social media', 'artificial intelligence', 'machine learning' ]}
+    />
+  </FilterGroup>
+);
 
-class Filters extends React.Component {
+class CategoryFetch extends React.Component {
 
   constructor(props){
     super(props);
@@ -145,33 +156,67 @@ class Filters extends React.Component {
 
   render(){
     const { category } = this.state;
-
+    const { history, location } = this.props; // props from ReactRouter
     return (
-      <div>
-        <FilterGroup
-          history={history}
-          location={location}>
-          <CategoryFilter
-            categories={['social media', 'artificial intelligence', 'machine learning' ]}
-          />
-        </FilterGroup>
-        <Fetch name={'post-results'}
-          endpoint='post'
-          eager={true}
-          fetchOnMount={true}
-          initialQuery={{
-            category
-          }}/>
-      </div>
+      <Fetch name={'post-filter'}
+        history={history}
+        location={location}
+        component={Filters}
+        endpoint='post'
+        eager={true}
+        fetchOnMount={true}
+        initialQuery={{
+          category
+        }} />
     );
   }
 }
 
 const APP = () => (
-  <Router>
-    <Route path='/category/' component={Filters} />
-  </Router>
+    <Router>
+      <Route path='/category/' component={CategoryFetch}/>
+    <Router>
 );
+
+```
+
+You can define your own filter by extending the base `Filter` class and defining a `handleChange` method. For instance, to define a location filter that takes as a prop an array of locations with a `title` and a `value`:
+
+```javascript
+import { Filter } from '../components/Filters';
+import { RadioButton } from '../components/Inputs';
+
+class LocationFilter extends Filter {
+  handleChange = () => {
+    const { location, history } = this.props;
+    const params = new URLSearchParams(location.search.replace('?', ''));
+
+    if(event.target.value){
+      params.set('location');
+    } else {
+      params.delete('category');
+    }
+
+    history.push(`${location.pathname}/?${params.toString()}`);
+  }
+
+  render(){
+    const { locations, response } = this.props;
+    return (
+      <form>
+        <RadioButton label='All' value={null} checked={!response.params.query.category} />
+        {location.map((loc) => (
+          <RadioButton
+            key={loc.value}
+            label={loc.title}
+            value={loc.value}
+            checked={response.params.query.category===loc.value}
+          />
+        ))}
+      </form>
+    );
+  }
+}
 
 ```
 
