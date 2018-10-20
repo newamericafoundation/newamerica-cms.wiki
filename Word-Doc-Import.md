@@ -101,6 +101,10 @@ groups section elements into `report.utils.block.Block`s
 
 #### `Section.add_paragraph(<python-docx paragraph>)`
 
+flattens a `document.xml` paragraphs. Takes all elements from the paragraph and adds them to `Section._elements` array as a tuple `(element, parent_paragraph)`.
+
+> Child element is stored with parent paragraph because sometimes data from the parent paragraph is needed to [work out the block_type](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/blocks.py#L177-L188)
+
 #### `Section.compile_blocks()`
 
 takes `python-docx` elements and groups them into blocks and generates `Section.data`
