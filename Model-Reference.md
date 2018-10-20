@@ -528,11 +528,11 @@ Child pages to `ProgramAboutHomePage`
 ## IssueOrTopic
 [`issue.models.IssueOrTopic`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/issue/models.py#L35-L122)
 
-Research area or subject that program focuses on. An `IssueOrTopic` can be infinitely nested with any number of child `IssueOrTopic`s
+Research area or subject that program focuses on. An `IssueOrTopic` can be infinitely nested with any number of child `IssueOrTopic`s. Serves as a tag for `Post`s and `Person`s.
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
-| featured_publication_1, featured_publication_2, featured_publication_3 | ForeignKey | link to another page | 
+| featured_publication_1, featured_publication_2, featured_publication_3 | ForeignKey | link to another page |
 
 ## JobsPage
 [`home.models.JobsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L413-L419)
