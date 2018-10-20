@@ -188,7 +188,7 @@ Used when programs have a content type that does not fit neatly into article, po
 [`press_release.models.PressRelease`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/press_release/models.py#L12-L29)
 
 ## Quoted
-[`quoted.Quoted`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/quoted/models.py#L12-L30)
+[`quoted.models.Quoted`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/quoted/models.py#L12-L30)
 
 AKA In the News. Promotes when an author is quote in an external publication, does an interview, or has a TV spot.
 
