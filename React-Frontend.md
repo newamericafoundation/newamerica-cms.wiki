@@ -103,12 +103,12 @@ export { APP, NAME, ID };
 | initialQuery | [api endpoint parameters](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | object |
 | baseUrl | default: `location.hostname`. set any baseUrl (e.g. for an external site) | string |
 | fetchOnMount | default: false, should component fetch when component mounts? If set to false, you must explicitly call `fetchData` | boolean |
-| eager | default: false, should component fetch on any parameter change? |
+| eager | default: false, should component fetch on any parameter change? setting both `eager` and `fetchOnMount` to true fetches new data whenever the `initialQuery` prop is changed |
 
 ## Filters
 `/newamericadotorg/assets/react/components/Filters.js`
 
-Filters are components modify the URLSearchParams. They are used in conjunction with ReactRouter to create dynamic pages that change based on the URL. Must be child of `FilterGroup` that receives a [`history`](https://reacttraining.com/react-router/web/api/Router/history-object) and [`location`](https://reacttraining.com/react-router/web/api/Route/location-object) object from ReactRouter.
+Filters are components that modify the URLSearchParams. They are used in conjunction with ReactRouter to create dynamic pages that change based on the URL. Must be child of `FilterGroup` that receives a [`history`](https://reacttraining.com/react-router/web/api/Router/history-object) and [`location`](https://reacttraining.com/react-router/web/api/Route/location-object) object from ReactRouter.
 
 ```javascript
 import React from 'react';
@@ -152,7 +152,6 @@ class Filters extends React.Component {
           endpoint='post'
           eager={true}
           fetchOnMount={true}
-          // setting eager AND fetchOnMount to true fetches new data on initialQuery change
           initialQuery={{
             category
           }}/>
