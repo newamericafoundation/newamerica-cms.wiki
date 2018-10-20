@@ -194,7 +194,7 @@ class LocationFilter extends Filter {
     if(event.target.value){
       params.set('location');
     } else {
-      params.delete('category');
+      params.delete('location');
     }
 
     history.push(`${location.pathname}/?${params.toString()}`);
@@ -204,13 +204,13 @@ class LocationFilter extends Filter {
     const { locations, response } = this.props;
     return (
       <form>
-        <RadioButton label='All' value={null} checked={!response.params.query.category} />
+        <RadioButton label='All' value={null} checked={!response.params.query.location} />
         {location.map((loc) => (
           <RadioButton
             key={loc.value}
             label={loc.title}
             value={loc.value}
-            checked={response.params.query.category===loc.value}
+            checked={response.params.query.location===loc.value}
           />
         ))}
       </form>
