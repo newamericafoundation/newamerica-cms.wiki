@@ -120,3 +120,7 @@ Takes `section.Section` representation and converts it to a Wagtail block.
 ### `parsers`
 
 utilities for taking a `python-docx` element and converting it to HTML.
+
+### `block_utils`
+
+utilities for working out block_type
