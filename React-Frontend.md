@@ -32,7 +32,7 @@ const APP = ({ attributeFromHtmlElement }) => (
 export default { APP, NAME, ID };
 ```
 
-In [`components.core.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/components.core.js):
+In [`components.core.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/components.core.js) ([see webpack dock](https://github.com/newamericafoundation/newamerica-cms/wiki/Webpack)):
 
 ```javascript
 import reactRenderer from './react-renderer';
