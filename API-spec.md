@@ -965,7 +965,15 @@ returns list of jobs from jazz HR
 
 ### function
 
-[`POST`s a subscriber](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L40-L71) to campaign_monitor's [createsend-python](https://github.com/campaignmonitor/createsend-python)
+[`POST`s a subscriber](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L40-L71) to campaign_monitor's [createsend-python](https://github.com/campaignmonitor/createsend-python).
+
+A [django csrf token](https://docs.djangoproject.com/en/2.1/ref/csrf/) must also be sent in the request's `X-CSRFToken` header. You can add the `csrf` tag to the Django template, then retrieve it with javascript
+
+```javascript
+let csrf = null;
+const csrfCookieMatch = document.cookie.match(/csrftoken=(.*?)(;|$)/)
+if(csrfCookieMatch) csrf = csrfCookieMatch[1];
+```
 
 ### parameters
 
