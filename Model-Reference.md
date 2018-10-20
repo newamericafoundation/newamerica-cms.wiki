@@ -461,7 +461,7 @@ Pages that aggregate posts of a given content type for a program.
 [`person.models.ProgramPeoplePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/person/models.py#L372-L415)
 
 ## TopicHomePage
-[`issue.models.TopicHomePage`]()
+[`issue.models.TopicHomePage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/issue/models.py#L14-L33)
 
 ## Weekly
 [`weekly.models.Weekly`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/weekly/models.py#L15-L30)
@@ -526,9 +526,13 @@ Each program gets on `ProgramAboutHomePage` that serves from `/<program-slug>/ab
 Child pages to `ProgramAboutHomePage`
 
 ## IssueOrTopic
-`issue.models.IssueOrTopic`
+[`issue.models.IssueOrTopic`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/issue/models.py#L35-L122)
 
 Research area or subject that program focuses on. An `IssueOrTopic` can be infinitely nested with any number of child `IssueOrTopic`s
+
+| field | data type | description |
+|:-----:|:---------:|:-----------:|
+| featured_publication_1, featured_publication_2, featured_publication_3 | ForeignKey | link to another page | 
 
 ## JobsPage
 [`home.models.JobsPage`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/models.py#L413-L419)
