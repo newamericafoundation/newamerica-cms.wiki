@@ -45,11 +45,15 @@ reactRenderer.add(newComponent);
 
 This effectively installs/registers the component. When the `newamericadotorg.js` loads, it checks for any elements with class `na-react__new-component-id` and calls `ReactDOM.render(newComponent.APP, element)`.
 
-Add an HTML element `<div id="na-react__new-component" data-attribute-from-html-element="New Component!"></div>`to a Django template somewhere and you're done!
+Add an HTML element to a Django template somewhere and **you're done!**
+```html
+<div id="na-react__new-component" data-attribute-from-html-element="New Component!"></div>
+```
 
-If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
+> If you need to render a component after initial page load, elsewhere call `newamericadotorg.react.components['na-react__new-component-id'].render()`
 
-If you need to use Redux for components, export a constant `REDUCERS`.
+> If you need to use Redux for components, export a constant `REDUCERS`.
+
 ```javascript
 export default { APP, ID, NAME, REDUCER };
 ```
