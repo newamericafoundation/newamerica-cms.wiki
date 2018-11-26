@@ -41,3 +41,6 @@ variables that set manually and not  by a Heroku app
 - `heroku pg:pull PRODUCTION_DATABASE_NAME mylocaldb --app newamericadotorg`: dump production database to local database [read the docs](https://devcenter.heroku.com/articles/heroku-postgresql#pg-push-and-pg-pull)
 - `heroku pg:copy PRODUCTION_DATABASE_URL STAGING_DATABASE_NAME --app na-staging`: copies data from production database to staging. [read the docs](https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases#3-transfer-data-to-the-new-database). Use with caution.
   - After copying the database from production to staging, you may need to copy over images to the s3 staging bucket: `aws s3 sync s3://newamericadotorg/images s3://na-staging/images`
+- to export lists of wagtail users:
+  - run `heroku pg:psql --app YOUR-APP-HERE`
+  - in the postgres shell, run `\copy public.auth_user (email, is_active) TO '/LOCAL/FILE/LOCATION.csv' CSV HEADER;`
