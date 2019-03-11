@@ -21,6 +21,6 @@ assumes you are creating a branch call `new-feature`
 
 - create pull request from staging to master, documenting changes
 - switch to master locally and pull latest `git pull`
-- Push up to production `git push newamericadotorg master`
+- Push the master branch to production in Heroku `git push newamericadotorg master`
 
 Heroku Dashboard:  https://dashboard.heroku.com/apps/newamericadotorg
