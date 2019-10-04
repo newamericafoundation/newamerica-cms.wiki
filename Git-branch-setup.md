@@ -10,6 +10,7 @@ Inspired by [Vincent Driessen’s git branching model](https://nvie.com/posts/a-
 - automatically deploys to [staging.newamerica.org](https://staging.newamerica.org/)
 - PRs should generally be made to this branch
 - After things are texted on `staging`, `staging` is merged into `master`, which allows behavior on `staging` to be as accurate as possible a predictor of behavior in production 
+- Can be reforked off of `master` as necessary
 
 feature branches
 - named with the issue number when available, and a short description, in the format `feature/00-description`
