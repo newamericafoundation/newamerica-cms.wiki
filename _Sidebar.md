@@ -3,6 +3,7 @@
   - [Heroku](https://github.com/newamericafoundation/newamerica-cms/wiki/Heroku)
   - [AWS](https://github.com/newamericafoundation/newamerica-cms/wiki/AWS)
   - [Deployment](https://github.com/newamericafoundation/newamerica-cms/wiki/Deployment)
+  - [Git branch setup](https://github.com/newamericafoundation/newamerica-cms/wiki/Git-branch-setup)
 * [Model Reference](https://github.com/newamericafoundation/newamerica-cms/wiki/Model-Reference)
 * [API Reference](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec)
 * [Frontend](https://github.com/newamericafoundation/newamerica-cms/wiki/Frontend)
