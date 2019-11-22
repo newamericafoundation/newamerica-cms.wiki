@@ -547,7 +547,7 @@ Grouping fo Subscription segments. Has no template.
 ## SubscriptionSegment
 [`subscribe.models.SubscriptionSegment`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/models.py#L13-L25)
 
-Has no template. Subscription segments are never altered or created by a user. Data is synced from the [campaign monitor api](https://www.campaignmonitor.com/api/) with [`subscribe.campaign_monitor.update_segments`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L14). The title is given by the subscription segment's
+Has no template. Subscription segments are never altered or created by a user. Data is synced from the [campaign monitor api](https://www.campaignmonitor.com/api/) with [`subscribe.campaign_monitor.update_segments`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py#L14), which can be done using the command [`python manage.py sync_campaign_monitor`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/home/management/commands/sync_campaign_monitor.py). The title is given by the subscription segment's
 
 | field | data type | description |
 |:-----:|:---------:|:-----------:|
