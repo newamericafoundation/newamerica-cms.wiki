@@ -8,6 +8,9 @@ Occasionally a Subprogram will change a name or be promoted to a Program and wil
 
 We experimented with building block templates that use javascript by [serializing the block data](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/blocks.py#L141-L179) into a json string that is set as an attribute on a div or as a parameter in a javascript function. This made for unreliable/unpredictable JSON strings in HTML and ultimately made the blocks harder to maintain since modifying the block means you have to also modify the custom serializer.
 
+### Fellowship year breaks yearly
+You can just run makemigrations in January, or we could fix [#1471](https://github.com/newamericafoundation/newamerica-cms/issues/1471)
+
 ## Lots of deprecated code
 
 There are many places where code has not been removed where it is not being used. Particularly on pages that aggregate content.
