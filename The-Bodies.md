@@ -38,3 +38,13 @@ Since `Fetch` pulls most recent data from API endpoint, an `initial_state` with 
 ### In Depth Shims
 
 [see here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/in_depth/templates/in_depth/style-shim.html) fixes for incompatible stylings for data viz projects between 2016 site and 2018 site. This template is only imported on In Depth projects.
+
+---
+
+## Other confusing things
+
+### Programs in the navigation dropdown
+
+Changing the name of a program on the page itself will change it in the dropdown, but it won't show up immediately. Run `python manage.py clear_cache` to see it sooner.
+
+The headings in the program dropdown are hard coded [here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/templates/components/header_program_dropdown.html).
