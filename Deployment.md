@@ -1,4 +1,26 @@
-# Setup Heroku
+# Heroku Pipeline
+
+We're using a pipeline in Heroku called [`newamericadotorg`](https://dashboard.heroku.com/pipelines/d3feb357-1f40-4a07-81b2-5525b22c664b)
+
+# Deploying to each of our servers
+
+## Develop
+
+Will be `na-develop` (coming soon)
+
+## Staging
+
+- Heroku will automatically deploy the `master` branch to staging.newamerica.org once all tests have passed in [travis](https://travis-ci.org/newamericafoundation/newamerica-cms/)
+  - the [procfile](https://github.com/newamericafoundation/newamerica-cms/blob/staging/Procfile) tells heroku to run `./manage.py migrate` on release
+- test in staging environment
+
+## Production
+
+- On Heroku, in the [`newamericadotorg` pipeline](https://dashboard.heroku.com/pipelines/d3feb357-1f40-4a07-81b2-5525b22c664b), promote staging (`na-staging`) to production (`newamericadotorg`)
+
+Check your build progress in the Heroku Dashboard:  https://dashboard.heroku.com/apps/newamericadotorg
+
+### Deploying production via the Heroku CLI
 
 For deploying master, the heroku origin needs to be added. Pushing to this will trigger the production deployment.
 
@@ -7,22 +29,3 @@ For deploying master, the heroku origin needs to be added. Pushing to this will 
 `heroku login`
 - Set up remote branch for production and call it "newamericadotorg"
 `git remote add newamericadotorg https://git.heroku.com/newamericadotorg.git`
-
-# Staging
-
-assumes you are creating a branch call `new-feature`
-
-- checkout `staging` locally and pull latest `git pull`
-- merge with staging `git merge new-feature`
-- push local `staging` branch to github `git push origin staging`
-- Heroku will automatically deploy the staging branch to staging.newamerica.org once all tests have passed in [travis](https://travis-ci.org/newamericafoundation/newamerica-cms/)
-  - the [procfile](https://github.com/newamericafoundation/newamerica-cms/blob/staging/Procfile) tells heroku to run `./manage.py migrate` on release
-- test in staging environment
-
-# Push to Master
-
-- create pull request for your-new-feature to master, documenting changes
-- Once the PR is approved and merged into master, switch to master locally and pull latest `git pull`. This will now contain your-new-feature.
-- Push the master branch to production in Heroku `git push newamericadotorg master`
-
-Check your build progress in the Heroku Dashboard:  https://dashboard.heroku.com/apps/newamericadotorg
