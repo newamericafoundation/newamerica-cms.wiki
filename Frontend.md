@@ -26,9 +26,9 @@ In general, any static frontend pages or components are rendered using standard 
 
 # Overview
 
-All javascript can be found in [`/newamericadotorg/assets/`](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/assets) with `newamericadotorg.js` as the entry file.
+All javascript can be found in [`/newamericadotorg/assets/`](https://github.com/newamericafoundation/newamerica-cms/tree/master/newamericadotorg/assets) with `newamericadotorg.js` as the entry file.
 
-sitewide [reducers](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/reducers.js) | [actions](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/actions.js) | [store](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/store.js)
+sitewide [reducers](https://github.com/newamericafoundation/newamerica-cms/blob/master/newamericadotorg/assets/react/reducers.js) | [actions](https://github.com/newamericafoundation/newamerica-cms/blob/master/newamericadotorg/assets/react/actions.js) | [store](https://github.com/newamericafoundation/newamerica-cms/blob/master/newamericadotorg/assets/react/store.js)
 
 ## newamericadotorg
 
@@ -83,7 +83,7 @@ newamericadotorg.react.components.cookiesNotification.render()
 
 #### addScrollEvent(options)
 
-allows you to attach scroll events to elements using [`trigger-scroll-events.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/utils/trigger-scroll-events.js)
+allows you to attach scroll events to elements using [`trigger-scroll-events.js`](https://github.com/newamericafoundation/newamerica-cms/blob/master/newamericadotorg/assets/lib/utils/trigger-scroll-events.js)
 
 ```javascript
 newamericadotorg.actions.addScrollEvent({
@@ -123,4 +123,4 @@ newamericadotorg.actions.addObserver({
 
 # Removing jQuery
 
-With the exception of In Depth Projects, jQuery is not loaded as a dependency. Instead, all event listeners are defined in [`/newamericadotorg/assets/lib/add-event-listeners.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/add-event-listeners.js) (which generally only modify to redux store's state) and [`/newamericadotorg/assets/lib/add-observers.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/lib/add-observers.js) (which generally alter how the site is rendered based on the store's state by altering css classes or element style)
+With the exception of In Depth Projects, jQuery is not loaded as a dependency. Instead, all event listeners are defined in [`/newamericadotorg/assets/lib/add-event-listeners.js`](https://github.com/newamericafoundation/newamerica-cms/blob/master/newamericadotorg/assets/lib/add-event-listeners.js) (which generally only modify to redux store's state) and [`/newamericadotorg/assets/lib/add-observers.js`](https://github.com/newamericafoundation/newamerica-cms/blob/master/newamericadotorg/assets/lib/add-observers.js) (which generally alter how the site is rendered based on the store's state by altering css classes or element style)
