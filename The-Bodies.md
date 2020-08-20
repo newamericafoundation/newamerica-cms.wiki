@@ -2,7 +2,14 @@
 
 ### Program redirects
 
-Occasionally a Subprogram will change a name or be promoted to a Program and will want to change their slug. This has happened twice, and was solved by creating [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/urls.py#L48-L49)
+Occasionally a Subprogram will change a name or be promoted to a Program and will want to change their slug. This has happened a few times, and was solved by creating [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/urls.py#L48-L49)
+
+We additionally [created](https://github.com/newamericafoundation/newamerica-cms/pull/1440) a [command](https://github.com/newamericafoundation/newamerica-cms/blob/master/home/management/commands/pregenerate_redirects.py) for pregenerating redirects for an entire program. It makes redirects from the urls for the listed page and its children to themselves. Before changing things, run the following command, replacing "bretton-woods-ii" with the path for the program to create redirects for:
+
+```
+django-admin pregenerate_redirects /new-america/bretton-woods-ii
+```
+
 
 ### JSON serialized blocks
 
