@@ -1,6 +1,8 @@
 ## Backend
 
-### [Program redirects](https://github.com/newamericafoundation/newamerica-cms/wiki/Program-Redirects)
+### Program redirects
+
+See [wiki page](https://github.com/newamericafoundation/newamerica-cms/wiki/Program-Redirects)
 
 ### JSON serialized blocks
 
