@@ -1,7 +1,6 @@
 Inspired by [Vincent Driessen’s git branching model](https://nvie.com/posts/a-successful-git-branching-model/), our branch setup is as follows:
 
-`master`
-- ideally would be named `production`
+`main`
 - what is currently in production or about to be deployed to production
 - automatically deploys to [staging.newamerica.org](https://staging.newamerica.org/)
 
@@ -24,7 +23,7 @@ hotfix branches (urgent enough not to test staging before putting into productio
 ```            
                            ○ develop
                           /| \
-                         / |   ○ master
+                         / |   ○ main
                         /  |   |
 feature/00-description ○   |   |
                        |   |   |
