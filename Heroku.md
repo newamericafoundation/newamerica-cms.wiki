@@ -4,7 +4,7 @@
 - Heroku Redis: memory storage, used for sitewide data (top nav about pages, programs, and meta data) that is accessed often with [context_processors](https://github.com/newamericafoundation/newamerica-cms/blob/documentation/newamericadotorg/settings/context_processors.py)
 - Mailgun: email service for password reset
 - Heroku Scheduler: runs `python manage.py publish_scheduled_pages` every 10 minutes
-- Elasticsearch: search indexing. needs a lot of love. reindex with `./manage.py update_index`
+- Elasticsearch: search indexing. needs a lot of love. reindex with `./manage.py update_index`. Upgrade instructions [here](https://github.com/newamericafoundation/newamerica-cms/wiki/Upgrading-Elasticsearch)
 - New Relic: app performance monitoring
 
 # Buildpacks
