@@ -16,3 +16,4 @@
   - [PDF Generation](https://github.com/newamericafoundation/newamerica-cms/wiki/PDF-Generation)
 * [The Bodies](https://github.com/newamericafoundation/newamerica-cms/wiki/The-Bodies)
   - [Program Redirects](https://github.com/newamericafoundation/newamerica-cms/wiki/Program-Redirects)
+  - [Deleting Problem Images](https://github.com/newamericafoundation/newamerica-cms/wiki/Deleting-problem-images)
