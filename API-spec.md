@@ -5,7 +5,7 @@ Built with [Django Rest Framework](https://www.django-rest-framework.org/).
 #### Resources
 - [DRF docs](https://www.django-rest-framework.org/tutorial/quickstart/#serializers)
 - [Good DRF overview](https://realpython.com/django-rest-framework-quick-start/#drf-setup)
-- [Slightly deeper DRF Tutorial](https://codeburst.io/building-an-api-with-django-rest-framework-and-class-based-views-75b369b30396)
+- [Slightly deeper DRF Tutorial](https://www.kyletruong.com/building-an-api-with-django-rest-framework-and-class-based-views)
 
 ---
 ## `/program`
