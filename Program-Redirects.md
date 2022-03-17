@@ -1,6 +1,6 @@
 ## Background
 
-Occasionally a Subprogram will change a name or be promoted to a Program and will want to change their slug. This has happened a few times, and was solved by creating [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/urls.py#L48-L49)
+Occasionally a Subprogram will change a name or be promoted to a Program and will want to change their slug. This has happened a few times, and was solved by creating [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/urls.py#L48-L49)
 
 We additionally [created](https://github.com/newamericafoundation/newamerica-cms/pull/1440) a [command](https://github.com/newamericafoundation/newamerica-cms/blob/master/home/management/commands/pregenerate_redirects.py) for pregenerating redirects for an entire program. It makes redirects from the urls for the listed page and its children to themselves.
 
@@ -8,7 +8,7 @@ We additionally [created](https://github.com/newamericafoundation/newamerica-cms
 
 ### Step 1: Create a redirect in the code, but don't deploy the change yet
 
-See: [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/urls.py#L48-L49)
+See: [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/urls.py#L48-L49)
 
 ### Step 2: Run the following command in the Heroku console, with the slug you want to change
 

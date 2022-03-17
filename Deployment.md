@@ -11,7 +11,7 @@ Will be `na-develop` (coming soon)
 ## Staging
 
 - Heroku will automatically deploy the `master` branch to staging.newamerica.org once all tests have passed in [travis](https://travis-ci.org/newamericafoundation/newamerica-cms/)
-  - the [procfile](https://github.com/newamericafoundation/newamerica-cms/blob/staging/Procfile) tells heroku to run `./manage.py migrate` on release
+  - the [procfile](https://github.com/newamericafoundation/newamerica-cms/blob/main/Procfile) tells heroku to run `./manage.py migrate` on release
 - test in staging environment
 
 ## Production

@@ -1,5 +1,5 @@
 # Apps
-- LogDNA: error logging [here](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/log_handlers.py)
+- LogDNA: error logging [here](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/log_handlers.py)
 - Heroku Postgres: database with nightly backups
 - Heroku Redis: memory storage, used for sitewide data (top nav about pages, programs, and meta data) that is accessed often with [context_processors](https://github.com/newamericafoundation/newamerica-cms/blob/documentation/newamericadotorg/settings/context_processors.py)
 - Mailgun: email service for password reset
@@ -24,14 +24,14 @@ variables that set manually and not  by a Heroku app
 - **SECRET_KEY**: [see docs](https://docs.djangoproject.com/en/2.1/ref/settings/#std:setting-SECRET_KEY)
 - **STATIC_S3_BUCKET_NAME**: name of s3 for static assets (logos, fonts, js/css)
 - **STATIC_URL**: base url to use in front of /static. a cloudfront url. used in django templates and webpack to work out full url of static assets.
-- **CREATESEND_API_KEY**: for use in [syncing campaign monitor lists](https://github.com/newamericafoundation/newamerica-cms/blob/staging/subscribe/campaign_monitor.py)
+- **CREATESEND_API_KEY**: for use in [syncing campaign monitor lists](https://github.com/newamericafoundation/newamerica-cms/blob/main/subscribe/campaign_monitor.py)
 - **CREATESEND_CLIENTID**: same as above
 - **CREATESEND_LISTID**: same as above
 - **DEBUG**: not used. always false in production.
-- **DJANGO_SETTINGS_MODULE**: specifies which [settings module](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/settings) to use
-- **JAZZ_API_KEY**: retrieves jobs from [jazzhr api](http://www.resumatorapi.com/v1/) at [`/api/jobs/`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/api/jobs/views.py)
+- **DJANGO_SETTINGS_MODULE**: specifies which [settings module](https://github.com/newamericafoundation/newamerica-cms/tree/main/newamericadotorg/settings) to use
+- **JAZZ_API_KEY**: retrieves jobs from [jazzhr api](http://www.resumatorapi.com/v1/) at [`/api/jobs/`](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/api/jobs/views.py)
 - **NPM_CONFIG_PRODUCTION**: set to false so npm also install devDependencies [docs](https://devcenter.heroku.com/articles/nodejs-support#package-installation)
-- **RECAPTCHA_SECRET_KEY**: [https://www.google.com/recaptcha/](https://www.google.com/recaptcha/) keys for use in subscription forms and in [`/api/subscribe`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/api/subscribe/views.py)
+- **RECAPTCHA_SECRET_KEY**: [https://www.google.com/recaptcha/](https://www.google.com/recaptcha/) keys for use in subscription forms and in [`/api/subscribe`](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/api/subscribe/views.py)
 - **RECAPTCHA_SITE_KEY**: same as above
 - **WEB_CONCURRENCY**: [read the docs](https://devcenter.heroku.com/articles/python-gunicorn#basic-configuration)
 

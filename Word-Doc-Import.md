@@ -1,4 +1,4 @@
-[`report.utils.docx_parse.DocxParse`](https://github.com/newamericafoundation/newamerica-cms/tree/staging/report/utils)
+[`report.utils.docx_parse.DocxParse`](https://github.com/newamericafoundation/newamerica-cms/tree/main/report/utils)
 
 The 'x' in `.docx` stands for xml. `DocxParse` takes a word document's `document.xml`, and, using [python-docx](http://python-docx.readthedocs.io/en/latest/), loops through each element, and organizes them into the appropriate Wagtail block_type.
 
@@ -62,7 +62,7 @@ There are a handful of additional `document.xml` elements that code for `<ul>`, 
 
 ## `report.utils` Reference
 
-Executed as a [celery task](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/tasks.py#L38-L42) when a report is [saved](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/models.py#L172-L176).
+Executed as a [celery task](https://github.com/newamericafoundation/newamerica-cms/blob/main/report/tasks.py#L38-L42) when a report is [saved](https://github.com/newamericafoundation/newamerica-cms/blob/main/report/models.py#L172-L176).
 
 `python-docx` elements
 
@@ -70,7 +70,7 @@ Executed as a [celery task](https://github.com/newamericafoundation/newamerica-c
 
 \> grouped into `section.Section`
 
-\> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/docx_save.py#L35) with `doc_save.generate_docx_streamfields`
+\> [converted to Wagtail block structure](https://github.com/newamericafoundation/newamerica-cms/blob/main/report/utils/docx_save.py#L35) with `doc_save.generate_docx_streamfields`
 
 ### `blocks.Block`
 
@@ -103,7 +103,7 @@ groups section elements into `report.utils.block.Block`s
 
 flattens a `document.xml` paragraphs. Takes all elements from the paragraph and adds them to `Section._elements` array as a tuple `(element, parent_paragraph)`.
 
-> Child element is stored with parent paragraph because sometimes data from the parent paragraph is needed to [work out the block_type](https://github.com/newamericafoundation/newamerica-cms/blob/staging/report/utils/blocks.py#L177-L188)
+> Child element is stored with parent paragraph because sometimes data from the parent paragraph is needed to [work out the block_type](https://github.com/newamericafoundation/newamerica-cms/blob/main/report/utils/blocks.py#L177-L188)
 
 #### `Section.compile_blocks()`
 

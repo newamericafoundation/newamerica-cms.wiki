@@ -14,7 +14,7 @@ If you haven't already, take some time to get to know how [React uses a state](h
 
 # Building na-components
 
-[`na-components`](https://github.com/newamericafoundation/newamerica-cms/tree/staging/newamericadotorg/assets/react) can be full-fledged apps (like the Weekly and Reports), or small components (like the cookies notification):
+[`na-components`](https://github.com/newamericafoundation/newamerica-cms/tree/main/newamericadotorg/assets/react) can be full-fledged apps (like the Weekly and Reports), or small components (like the cookies notification):
 
 To build an na-component create a new directory in `newamericadotorg/assets/react` with an `index.js` file:
 
@@ -32,7 +32,7 @@ const APP = ({ attributeFromHtmlElement }) => (
 export default { APP, NAME, ID };
 ```
 
-In [`components.core.js`](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/components.core.js) ([see codesplitting in webpack doc](https://github.com/newamericafoundation/newamerica-cms/wiki/Webpack)):
+In [`components.core.js`](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/assets/react/components.core.js) ([see codesplitting in webpack doc](https://github.com/newamericafoundation/newamerica-cms/wiki/Webpack)):
 
 ```javascript
 import reactRenderer from './react-renderer';
@@ -106,7 +106,7 @@ export { APP, NAME, ID };
 |:----:|:--------:|:---------:|
 | name (required) | api name for this component's state in the redux store `newamericadotorg.react.store.getState().postTitles` | string |
 | endpoint (required) | [api endpoint](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | string |
-| component | receives all props from fetch (including those you defined) + response data and [redux action functions](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L20-L73) | `React.Component`|
+| component | receives all props from fetch (including those you defined) + response data and [redux action functions](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/assets/react/api/components/props.js#L20-L73) | `React.Component`|
 | initialQuery | [api endpoint parameters](https://github.com/newamericafoundation/newamerica-cms/wiki/API-spec) | object |
 | baseUrl | default: `location.hostname`. set any baseUrl (e.g. for an external site) | string |
 | fetchOnMount | default: false, should component fetch when component mounts? If set to false, you must explicitly call `fetchData` | boolean |
@@ -257,7 +257,7 @@ const APP = () => (
 | prop | function | data type |
 |:----:|:--------:|:---------:|
 | response (required) | `Fetch` response object | object |
-| onNextPage (required) | function that *must* return a [fetch action function](https://github.com/newamericafoundation/newamerica-cms/blob/staging/newamericadotorg/assets/react/api/components/props.js#L55-L65) that will be called | function |
+| onNextPage (required) | function that *must* return a [fetch action function](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/assets/react/api/components/props.js#L55-L65) that will be called | function |
 | infiniteOnMount | default: false, if false, a Load More button will appear that will kick off infinite loading once clicked | bool |
 | promptToLoadMore | show Load More button after each fetch | bool |
 | bottomOffset | offset for onNextPage to be triggered | number |
