@@ -2,7 +2,7 @@
 
 [Django models map to tables](https://docs.djangoproject.com/en/2.1/topics/db/models/) in a postgres database. All models in na-cms inherit from [Wagtails Page model](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html).
 
-While the models provide the schema for the database, url paths and the website's information architecture are defined with Wagtail by setting [`parent_page_types`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.parent_page_types) and [`subpage_tapes`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.subpage_types) on a model. So, for instance, in `home.models.HomePage` the following code:
+While the models provide the schema for the database, url paths and the website's information architecture are defined with Wagtail by setting [`parent_page_types`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.parent_page_types) and [`subpage_types`](http://docs.wagtail.io/en/v2.0/reference/pages/model_reference.html#wagtail.core.models.Page.subpage_types) on a model. So, for instance, in `home.models.HomePage` the following code:
 
 ```python
   class HomePage(Page):
