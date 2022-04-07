@@ -1,3 +1,5 @@
+# Not actually doing this right now
+
 Inspired by [Vincent Driessen’s git branching model](https://nvie.com/posts/a-successful-git-branching-model/), our branch setup is as follows:
 
 `main`
