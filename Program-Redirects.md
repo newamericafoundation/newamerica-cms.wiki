@@ -21,3 +21,7 @@ django-admin pregenerate_redirects /new-america/OLD-SLUG
 ### Step 3: Change the slug in the admin (or publish the new page, if changing from subprogram to program)
 
 ### Step 4: Deploy the code change from Step 1
+
+# Additional note
+
+Events and possibly publications can have an association with a program or subprogram they're not under. This may not carry over when something is switched between being a subprogram and a program
