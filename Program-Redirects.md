@@ -6,6 +6,10 @@ We additionally [created](https://github.com/newamericafoundation/newamerica-cms
 
 ## Procedure
 
+### Step 0: For changing a subprogram to a program, make the new program page.
+
+Keep it private for now, but have it match everything from the old page.
+
 ### Step 1: Create a redirect in the code, but don't deploy the change yet
 
 See: [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/urls.py#L48-L49)
@@ -19,6 +23,8 @@ django-admin pregenerate_redirects /new-america/OLD-SLUG
 ```
 
 ### Step 3: Change the slug in the admin (or publish the new page, if changing from subprogram to program)
+
+For changing subprogram to program, additionally move all the pages from under the old page to under the new page. Additionally check for events/publications that are tagged to the subprogram but not under it, in order to change what they're tagged to.
 
 ### Step 4: Deploy the code change from Step 1
 
