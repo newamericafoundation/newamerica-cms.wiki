@@ -17,3 +17,4 @@
 * [The Bodies](https://github.com/newamericafoundation/newamerica-cms/wiki/The-Bodies)
   - [Program Redirects](https://github.com/newamericafoundation/newamerica-cms/wiki/Program-Redirects)
   - [Deleting Problem Images](https://github.com/newamericafoundation/newamerica-cms/wiki/Deleting-problem-images)
+  - [Embedding Custom Dataviz](https://github.com/newamericafoundation/newamerica-cms/wiki/Embedding-Custom-Dataviz)
