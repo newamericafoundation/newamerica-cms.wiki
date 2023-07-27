@@ -19,5 +19,5 @@
 * On the Settings tab, under "Dataviz src" (the last field) put: **https://data.newamerica.org/PROJECT_ID/dist/bundle.js.gz**
 * Where you want to put the visualization, use the "custom dataviz" block.
   * The "container id" is: **viz__id**
-  * The width in the dropdown is: **full width**
+  * The width in the dropdown is: **site width**
   * If you want an image in the pdf, you'll need to add it just like with the Datawrapper block
