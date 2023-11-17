@@ -10,6 +10,8 @@ We additionally [created](https://github.com/newamericafoundation/newamerica-cms
 
 See: [redirect views](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/redirects.py) and [modifying urls](https://github.com/newamericafoundation/newamerica-cms/blob/main/newamericadotorg/urls.py#L48-L49)
 
+One example of a PR doing this is [#1773](https://github.com/newamericafoundation/newamerica-cms/pull/1773/files)
+
 ### Step 2: For changing a subprogram to a program, make the new program page.
 
 - Publish the page with password protection, and don't have it show in the menu
