@@ -14,6 +14,13 @@ Will be `na-develop` (coming soon)
   - the [procfile](https://github.com/newamericafoundation/newamerica-cms/blob/main/Procfile) tells heroku to run `./manage.py migrate` on release
 - test in staging environment
 
+If the automatic deployment fails, you may need to connect to your Github account from Heroku and either:
+
+- enable automatic deployment through your account, or
+- trigger a manual deployment.
+
+(See [Heroku documentation](https://devcenter.heroku.com/articles/github-integration).)
+
 ## Production
 
 - On Heroku, in the [`newamericadotorg` pipeline](https://dashboard.heroku.com/pipelines/d3feb357-1f40-4a07-81b2-5525b22c664b), promote staging (`na-staging`) to production (`newamericadotorg`)
